@@ -95,6 +95,8 @@ npm run check:core -- <sing-box 可执行文件> --write
 7. 用 `curl -I https://sing-box.blog/tools/config-check/` 确认响应头里有 `connect-src 'none'`。
 8. 用 `curl -I` 确认 `<项目>.pages.dev` 的响应头有 `x-robots-tag: noindex`，而 `sing-box.blog` 没有。
 
+9. 网站能打开后，改 README 最后一节：去掉“没有上线”，把 sing-box.blog 换成可点的链接。
+
 `_headers` 里的 HSTS 有效期是一年。HTTPS 确认稳定之前，可以先把 `max-age` 改小。
 
 回退：在 Cloudflare Pages 的 Deployments 里选上一个版本，点 Rollback。
