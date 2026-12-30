@@ -1,0 +1,29 @@
+---
+import { fieldsOf } from '../data/fields.ts';
+import { PLATFORM_LABEL } from '../data/site.ts';
+interface Props { module: string }
+const { module } = Astro.props;
+const rows = fieldsOf(module);
+const docs = [...new Set(rows.map((r) => r.docUrl))];
+---
+{rows.length > 0 && (
+  <>
+    <h2 id="fields">字段速查</h2>
+    <p>下面是常用字段，不是全部。类型和说明对照 1.14.12 文档整理，完整列表见官方页面。</p>
+    <table>
+      <thead><tr><th scope="col">字段</th><th scope="col">类型</th><th scope="col">说明</th><th scope="col">默认值</th><th scope="col">起始版本</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr id={r.anchor}>
+            <th scope="row"><code>{r.path}</code>{r.required && <><br /><span class="tag">必填</span></>}</th>
+            <td>{r.type}</td>
+            <td>{r.description}{r.platforms.length > 0 && `（仅 ${r.platforms.map((p) => PLATFORM_LABEL[p] ?? p).join('、')}）`}{r.deprecatedSince && <><br /><span class="tag warn">{r.deprecatedSince} 起弃用</span></>}{r.removedSince && <><br /><span class="tag bad">{r.removedSince} 移除</span></>}</td>
+            <td>{r.default === null ? '未写明' : <code>{r.default}</code>}</td>
+            <td>{r.since ?? '未标注'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="small muted">官方出处：{docs.map((u, i) => <>{i > 0 && '、'}<a href={u} rel="noopener">{u.replace('https://sing-box.sagernet.org/zh-Hans/docs/configuration/', '').replace(/\/$/, '') || '配置总览'}</a></>)}</p>
+  </>
+)}

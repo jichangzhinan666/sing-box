@@ -1,0 +1,33 @@
+{
+  "note": "人工核对的适配证据与限制，导入脚本读取但不会覆盖。没有实测、站长核实或公开文档时，evidenceStatus 必须是 unknown。",
+  "reviewedAt": "2026-12-29",
+  "siteOwned": ["lingdongyun"],
+  "ownerVerified": {
+    "note": "站长在 2026-12-29 确认：下列品牌的订阅是原生 sing-box JSON，导入 sing-box 客户端后连接成功。没有提供测试时的客户端、核心版本、系统和日期，所以不能标为 hands-on。",
+    "confirmedAt": "2026-12-29",
+    "slugs": ["lingdongyun", "twilight", "breezenet", "flycat", "dalaoyun", "flyv", "wavenet", "invisible", "laddercloud", "wuyoulink", "firefly", "quanqiu", "onlyrabbit", "civetnet", "kuajie", "flashleap", "sogo", "stardream", "lightspeed", "u1s1", "shenxing"]
+  },
+  "providers": {
+    "lingdongyun": { "limits": ["没有免费试用", "节点只覆盖香港、台湾、日本、新加坡、美国"] },
+    "twilight": { "limits": ["客服渠道是工单，没有在线聊天", "微信和 USDT 付款要先联系客服"] },
+    "breezenet": { "limits": ["不支持退款", "没有免费试用", "台湾只有 5 个节点"] },
+    "flycat": { "limits": ["优惠码只适用于季付及以上", "没有免费试用"] },
+    "dalaoyun": { "limits": ["只支持支付宝付款", "没有半年付"] },
+    "flyv": { "limits": ["客服是工单，在工作时间处理", "美国节点是 BGP 直连优化，不是专线"] },
+    "wavenet": { "limits": ["退款和试用规则都要先问客服"] },
+    "invisible": { "limits": ["一次性流量包限制设备数：三种规格分别限 1、2、3 台", "没有免费试用"] },
+    "laddercloud": { "mentionsSingBox": true, "namedClients": ["Clash", "Clash Verge", "Shadowrocket"], "limits": ["初阶档是基础中转，不是专线", "未见正式的退款政策", "订阅链接不在用户中心显示，要向客服索取"] },
+    "wuyoulink": { "limits": ["台湾只有 5 个节点", "没有免费试用，只能买月付体验"] },
+    "firefly": { "limits": ["付款方式是支付宝和 USDT，不支持微信", "没有半年付"] },
+    "quanqiu": { "limits": ["五个常用地区以外的节点要联系客服增加", "退款以客服答复为准"] },
+    "onlyrabbit": { "limits": ["退款按实际订单处理，没有公布比例和期限"] },
+    "civetnet": { "limits": ["主力套餐只有两档", "没有公布正式退款条款"] },
+    "kuajie": { "limits": ["客服只在上班时间可以咨询", "跃云、凌云、无界三档没有季付"] },
+    "flashleap": { "limits": ["台湾只有 5 个节点", "没有免费试用"] },
+    "sogo": { "limits": ["不支持退款", "没有免费试用", "客服渠道是工单"] },
+    "stardream": { "limits": ["优惠码只用于入门档", "没有固定的无理由退款承诺"] },
+    "lightspeed": { "limits": ["优惠码不适用于年付", "没有免费试用", "特殊商品不支持退款"] },
+    "u1s1": { "limits": ["退款要通过工单咨询，没有公布条款", "台湾只有 5 个节点，马来西亚 2 个，俄罗斯 1 个", "优惠码只适用于最小一档周期套餐"] },
+    "shenxing": { "limits": ["退款条款未公开", "没有免费试用", "官方标注带宽最高 500 Mbps"] }
+  }
+}

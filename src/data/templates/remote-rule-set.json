@@ -1,0 +1,52 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "http_clients": [
+    {
+      "tag": "rules-download"
+    }
+  ],
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "local-in",
+      "listen": "127.0.0.1",
+      "listen_port": 2080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "rule_set": ["sample"],
+        "action": "reject"
+      }
+    ],
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "sample",
+        "format": "binary",
+        "url": "https://example.com/rules/sample.srs",
+        "update_interval": "1d"
+      }
+    ],
+    "default_http_client": "rules-download",
+    "final": "direct"
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true
+    }
+  }
+}

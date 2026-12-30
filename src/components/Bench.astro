@@ -1,0 +1,79 @@
+---
+/** 配置实验室：左侧选版本，中间是可复制的完整示例，右侧解释字段。没有脚本时两个版本和五段说明全部显示。 */
+import { MODULES } from '../data/knowledge.ts';
+import { CHECK_LEVELS, JOURNEY, LAB_NOTES } from '../data/journey.ts';
+import { highlight, topLevelBlocks } from '../lib/highlight.ts';
+import { lookup, type CoreResult } from '../lib/core-check.ts';
+import index from '../data/schema-index.json';
+import { PRE, lineNote, releases } from '../lib/releases.ts';
+import core from '../data/core-check.json';
+import raw from '../data/templates/lab-starter.json?raw';
+
+type Snap = { types: Record<string, string[]> };
+const data = index.versions as unknown as Record<string, Snap>;
+// 字段快照没跟上新版本时，如实显示快照来自哪个版本
+const snapOf = (v: string, pre: boolean) => (data[v] ? v : Object.keys(data).filter((k) => k.includes('-') === pre).at(-1)!);
+const vers = [
+  { id: 'stable', v: releases.stable, snap: snapOf(releases.stable, false), label: '稳定版，日常使用', hint: lineNote(releases.stable), link: ['/migration/', '查字段变化'] },
+  ...(PRE ? [{ id: 'pre', v: PRE, snap: snapOf(PRE, true), label: '预发布版，仍在变化', hint: '字段还会变，换版本前先备份配置。', link: ['/guide/stable-or-beta/', '怎么选版本'] }] : []),
+];
+const typeKey: Record<string, string> = { inbounds: 'inbounds', outbounds: 'outbounds', dns: 'dns.servers' };
+const blocks = topLevelBlocks(raw);
+const count = (v: string) => ([['入站类型', 'inbounds'], ['出站类型', 'outbounds'], ['端点类型', 'endpoints'], ['DNS 服务器类型', 'dns.servers']] as const).map(([t, k]) => [t, data[v]!.types[k]!.length] as const);
+const added = (k: string) => { const t = typeKey[k]; if (!t || !vers[1]) return null; const old = data[vers[0]!.snap]!.types[t]!; return data[vers[1]!.snap]!.types[t]!.filter((x) => !old.includes(x)); };
+const checked = lookup(core.results.templates as CoreResult[], raw) === 'ok';
+---
+<div class="bench" data-bench>
+  <div class="bench-ver">
+    <h3>核心版本</h3>
+    <div role="radiogroup" aria-label="核心版本">
+      {vers.map((x, i) => <label class="radio"><input type="radio" name="bench-ver" value={x.id} checked={i === 0} /><span><b class="mono">{x.v}</b><small>{x.label}</small></span></label>)}
+    </div>
+    {vers.map((x) => (
+      <div data-ver={x.id}>
+        <p class="small facts-of"><b>{x.snap}</b> 支持的类型数量</p>
+        <dl class="facts">{count(x.snap).map(([k, n]) => <><dt>{k}</dt><dd>{n}</dd></>)}</dl>
+        {x.snap !== x.v && <p class="small note warn">{x.v} 的字段资料还没核对，这里是 {x.snap} 的快照。</p>}
+        <p class="small" style="margin:12px 0 0">{x.hint}<a href={x.link[0]}>{x.link[1]}</a></p>
+      </div>
+    ))}
+    <p class="small muted" style="margin:12px 0 0">数量由程序从 <a href="https://sing-box.sagernet.org/schema.json" rel="noopener">官方 schema</a> 统计，{releases.checkedAt} 核对。</p>
+  </div>
+  <div class="bench-json term">
+    <p class="minirail" aria-hidden="true">{JOURNEY.filter((n) => !n.side).map((n, i) => <>{i > 0 && <i>→</i>}<span data-mini={n.module ?? n.key}>{n.name}</span></>)}<span class="aside" data-mini="dns">DNS</span></p>
+    <pre role="group" aria-label="配置示例，选择一段查看说明"><span class="ln p">{'{'}</span>{blocks.map((b) => <span class="ln" data-mod={b.key} set:html={highlight(b.text)} />)}<span class="ln p">{'}'}</span></pre>
+    <div class="bench-foot">
+      <p class="small"><span data-ver="stable">{checked ? `完整示例，已用官方核心 ${core.core.version} 的 check 命令检查，没有启动，也没有测试连接。` : '完整示例，还没有用官方核心检查。'}</span>{vers[1] && <span data-ver="pre">在 {vers[1].snap} 上只对照过官方 schema，没有用该版本的核心检查。</span>}</p>
+      <button class="btn sm lime" type="button" data-copy hidden>复制完整示例</button>
+      <textarea data-raw hidden readonly rows="8" aria-label="完整示例，手动复制">{raw.trimEnd()}</textarea>
+      <p class="sr" role="status" data-copied></p>
+      <p class="sr" role="status" data-said></p>
+    </div>
+  </div>
+  <div class="bench-info">
+    {blocks.map((b) => {
+      const m = MODULES.find((x) => x.key === b.key)!;
+      const n = LAB_NOTES[b.key]!;
+      const news = added(b.key);
+      return (
+        <article data-info={b.key}>
+          <h3><code>{b.key}</code> {m.name}</h3>
+          <p>{m.what}</p>
+          <p class="small muted">{m.links}</p>
+          <p class="myth"><b>常见误区</b>{n.myth}</p>
+          {n.stable && <p class="small" data-ver="stable"><b>版本</b>：{n.stable}</p>}
+          {(n.pre || news) && <p class="small" data-ver="pre"><b>版本</b>：{news && (news.length ? `比 ${vers[0]!.snap} 多出这些类型：${news.join('、')}。` : `类型和 ${vers[0]!.snap} 相同。`)}{n.pre}</p>}
+          <p class="more"><a href={m.path}>{m.name}说明</a><a href={n.doc} rel="noopener">官方文档</a></p>
+        </article>
+      );
+    })}
+  </div>
+</div>
+<div class="levels">
+  <h3>一份配置要过四关</h3>
+  <ol>{CHECK_LEVELS.map((c) => <li><b>{c.name}</b><span>{c.what}</span><small>{c.how}</small></li>)}</ol>
+  <p class="small muted">前一关通过，不代表后一关也通过。<a href="/tools/config-check/">本站检查器</a>只负责前两关，全程在你的浏览器里完成，不上传内容。粘贴前仍建议先脱敏。</p>
+</div>
+<script>
+  import '../scripts/bench.ts';
+</script>

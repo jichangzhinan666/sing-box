@@ -1,0 +1,14 @@
+---
+/** 平台指南顶部的官方下载入口。文件名和校验值都来自 clients.ts。 */
+import { DEVICES, DOWNLOADS } from '../data/clients.ts';
+import releases from '../data/releases.json';
+interface Props { path: string }
+const d = DEVICES.find((x) => x.path === Astro.props.path)!;
+const files = DOWNLOADS.filter((x) => x.platform === d.platform && x.channel === '稳定版');
+---
+<section class="dlbox" aria-labelledby="dl">
+  <h2 id="dl">官方下载入口</h2>
+  <p class="small muted">稳定版 {releases.stable}，{releases.checkedAt} 核对。系统要求：{d.need}。</p>
+  <ul class="clean rows files">{files.map((f) => <li><span><b>{f.kind}</b>，{f.arch}<br />{f.file ? <code>{f.file}</code> : f.name}</span><a href={f.sourceUrl} rel="noopener" aria-label={`${f.name} ${f.arch}，前往 ${f.source}`}>前往 {f.source}</a></li>)}</ul>
+  <p class="small">链接打开官方页面，本站不存放安装包。预发布版和校验值在<a href="/download/">下载中心</a>。</p>
+</section>

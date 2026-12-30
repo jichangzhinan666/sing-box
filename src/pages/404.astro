@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { NAV } from '../data/site.ts';
+---
+<Base path="/404/" title="没有找到这个页面｜sing-box 中文指南" description="这个地址没有内容。可以从导航、搜索或故障排查继续查找。" noindex>
+  <div class="wrap section">
+    <h1>没有找到这个页面</h1>
+    <p class="muted">地址可能输错了，或者这部分内容还没有发布。</p>
+    <div class="btns"><a class="btn" href="/">回到首页</a><a class="btn ghost" href="/search/">站内搜索</a></div>
+    <ul class="clean rows" style="margin-top:28px;max-width:30rem">{NAV.map((n) => <li><a href={n.path}>{n.label}</a></li>)}</ul>
+  </div>
+</Base>

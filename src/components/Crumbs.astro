@@ -1,0 +1,9 @@
+---
+import { trail } from '../data/routes.ts';
+interface Props { path: string; last?: { label: string; path: string } }
+const { path, last } = Astro.props;
+const items = [...trail(path).map((r) => ({ label: r.label, path: r.path })), ...(last ? [last] : [])];
+---
+<nav class="crumbs" aria-label="面包屑">
+  <ol>{items.map((r, i) => <li>{i < items.length - 1 ? <a href={r.path}>{r.label}</a> : <span aria-current="page">{r.label}</span>}</li>)}</ol>
+</nav>

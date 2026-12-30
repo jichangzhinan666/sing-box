@@ -1,0 +1,58 @@
+[
+  {
+    "path": "log.disabled",
+    "module": "log",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "设为 true 时关闭日志，启动后不再输出。排查问题前先确认它没有打开。",
+    "since": null,
+    "deprecatedSince": null,
+    "removedSince": null,
+    "platforms": [],
+    "docUrl": "https://sing-box.sagernet.org/zh-Hans/docs/configuration/log/",
+    "relatedErrors": []
+  },
+  {
+    "path": "log.level",
+    "module": "log",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "日志级别，可选 trace、debug、info、warn、error、fatal、panic，越靠前越详细。日常用 info，复现问题时临时改成 debug。",
+    "since": null,
+    "deprecatedSince": null,
+    "removedSince": null,
+    "platforms": [],
+    "docUrl": "https://sing-box.sagernet.org/zh-Hans/docs/configuration/log/",
+    "relatedErrors": []
+  },
+  {
+    "path": "log.output",
+    "module": "log",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "日志文件路径。填写后日志写入文件，不再输出到控制台。",
+    "since": null,
+    "deprecatedSince": null,
+    "removedSince": null,
+    "platforms": [],
+    "docUrl": "https://sing-box.sagernet.org/zh-Hans/docs/configuration/log/",
+    "relatedErrors": []
+  },
+  {
+    "path": "log.timestamp",
+    "module": "log",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "在每行日志前加上时间，方便和出错的时刻对照。",
+    "since": null,
+    "deprecatedSince": null,
+    "removedSince": null,
+    "platforms": [],
+    "docUrl": "https://sing-box.sagernet.org/zh-Hans/docs/configuration/log/",
+    "relatedErrors": []
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "local-in",
+      "listen": "127.0.0.1",
+      "listen_port": 2080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "choose",
+      "outbounds": ["auto", "line-a", "line-b", "direct"],
+      "default": "auto"
+    },
+    {
+      "type": "urltest",
+      "tag": "auto",
+      "outbounds": ["line-a", "line-b"],
+      "interval": "5m"
+    },
+    {
+      "type": "socks",
+      "tag": "line-a",
+      "server": "a.example.com",
+      "server_port": 1080
+    },
+    {
+      "type": "socks",
+      "tag": "line-b",
+      "server": "b.example.com",
+      "server_port": 1080
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "final": "choose"
+  }
+}

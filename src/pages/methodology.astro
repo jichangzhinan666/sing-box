@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { STATUS_TEXT, TEMPLATES } from '../data/templates.ts';
+import { PROVIDERS } from '../data/providers.ts';
+import { orderNote } from '../data/provider-order.ts';
+import { evidenceKey, type EVIDENCE_LABEL } from '../lib/pricing.ts';
+import core from '../data/core-check.json';
+import releases from '../data/releases.json';
+const level = (k: keyof typeof EVIDENCE_LABEL) => PROVIDERS.filter((p) => evidenceKey(p) === k).length;
+const linux = core.results.articles.filter((x) => 'linuxOnly' in x).length;
+---
+<Base path="/methodology/">
+  <PageHead path="/methodology/" checkedAt={releases.checkedAt} lead="每条版本结论都要能找到官方出处。做到哪一步就写到哪一步，没做的直接说没做。" />
+  <div class="wrap"><div class="prose" style="padding-bottom:40px">
+    <h2>版本与字段</h2>
+    <p>稳定版内容对照官方仓库 <code>v{releases.stable}</code> 标签下的文档和配置 schema，预发布版对照 <code>v{releases.prerelease}</code>。在线文档可能先写入预发布内容，所以不单独作为稳定版依据。</p>
+    <p>官方 schema 不列已弃用的字段。某个字段不在清单里，可能是拼写错误，也可能是旧写法。检查器会先查弃用清单，仍然查不到就提示人工复核。</p>
+    <h2>配置示例</h2>
+    <table><thead><tr><th scope="col">状态</th><th scope="col">含义</th></tr></thead><tbody>{Object.values(STATUS_TEXT).map((s) => <tr><td>{s.label}</td><td>{s.detail}</td></tr>)}</tbody></table>
+    <p>{core.checkedAt} 用官方 Windows 版核心 {core.core.version} 检查过：{TEMPLATES.length} 份配置模板和迁移页的 {core.results.after.length} 组新写法全部通过，文章里的 {core.results.articles.length} 段完整配置通过 {core.results.articles.filter((x) => x.ok).length} 段。没通过的 {linux} 段用到只支持 Linux 的功能，Windows 上检查不了。</p>
+    <p>检查用的是 <code>sing-box check</code>，它只读取配置，不启动服务，也不连接网络。示例里的占位密钥、证书和规则集文件，检查时换成了临时的有效内容。文章里标为片段的代码没有单独检查。</p>
+    <h2>机场适配</h2>
+    <ul><li><strong>已实测</strong>：需要记录日期、系统、客户端和核心版本、导入方式，导入结果和连接结果分开写。目前 {level('hands-on')} 家。</li><li><strong>已核实</strong>：站长确认订阅是原生 sing-box JSON，能导入并连接，但没有记录版本和系统。目前 {level('owner-verified')} 家。</li><li><strong>有公开文档</strong>：服务商公开页面写明 sing-box 格式和用法。目前 {level('documented')} 家。</li><li><strong>没有证据</strong>：资料没提到 sing-box，或没说清格式和版本。支持 Clash 不能当作证据。目前 {level('mentioned') + level('unknown')} 家。</li></ul>
+    <p>“已核实”的结论来自站长本人，没有第三方复核，被核实的都是本站自营或合作的品牌。</p>
+    <p>{orderNote(PROVIDERS)}适配情况按上面几级单独标注，不受顺序影响。对照表里可以改按价格或流量排序。</p>
+    <h2>价格</h2>
+    <p>价格从站长整理的资料库导入，由脚本读取并逐条核对，没有手工抄写。长周期价格会同时写出实付总额和折合月价。一次性流量包不折算成月价。资料库的核对日期写在每个品牌的档案里。</p>
+    <h2>测速图</h2>
+    <p>测速图由站长提供，其中测速机器人的图来自品牌方，本站没有自己重测。数字逐项抄录，再由程序计算合计和中位数。测法不同的图不放在一起排名，数字自相矛盾的图不引用读数，并写明原因。</p>
+    <p>没有一张图写明用 sing-box 连接，所以都不能当作 sing-box 的速度成绩，也不影响上面的适配分级。逐张说明见<a href="/providers/speed-tests/">测速图解读</a>。</p>
+    <h2>更正</h2>
+    <p>发现错误后会改正文、更新日期，影响操作结果的更正会在文中说明。反馈方式见<a href="/contact/">联系与纠错</a>。</p>
+  </div></div>
+</Base>

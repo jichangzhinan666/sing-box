@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROUTES } from '../data/routes.ts';
+const dir = Object.entries({
+  客户端与平台: ['/clients/', '/download/', '/windows/', '/windows/gui/', '/windows/cli/', '/windows/tun/', '/platforms/macos/', '/platforms/linux/', '/platforms/android/', '/platforms/ios/'],
+  配置: ROUTES.filter((r) => r.path.startsWith('/config/') || r.path === '/protocols/').map((r) => r.path),
+  订阅与服务: ['/subscription/', '/subscription/format-compare/', '/providers/'],
+  版本与排错: ['/updates/', '/migration/', '/tools/config-check/', ...ROUTES.filter((r) => r.path.startsWith('/troubleshooting/')).map((r) => r.path), '/faq/', '/glossary/'],
+});
+const label = (p: string) => ROUTES.find((r) => r.path === p)!.h1;
+---
+<Base path="/search/" title="站内搜索｜sing-box 中文指南" description="搜索 sing-box 教程、配置字段、报错文字和术语。" noindex>
+  <div class="wrap section">
+    <h1 style="margin-bottom:16px">站内搜索</h1>
+    <div data-search hidden style="max-width:46rem">
+      <div class="field"><label for="q">输入教程主题、字段名或报错文字</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="例如 GUI、route.final、unknown field" /></div>
+      <p class="small muted" data-status role="status" aria-live="polite" style="margin-top:10px">搜索在本地进行，关键词不会发送出去。</p>
+      <ul class="clean rows" data-results></ul>
+    </div>
+    <h2 style="margin:36px 0 14px">全部页面</h2>
+    <div class="grid g2">{dir.map(([h, ps]) => <section class="card"><h3>{h}</h3><ul class="clean">{ps.map((p) => <li style="padding:4px 0"><a href={p}>{label(p)}</a></li>)}</ul></section>)}</div>
+  </div>
+  <script>
+    import '../scripts/search.ts';
+  </script>
+</Base>

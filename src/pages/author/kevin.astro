@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { PAGE_UPDATED } from '../../data/page-dates.ts';
+import { routeOf } from '../../data/routes.ts';
+import { SITE, AUTHOR, day } from '../../data/site.ts';
+const list = (await getCollection('articles', (a) => !a.data.draft)).sort((a, b) => a.data.path.localeCompare(b.data.path));
+---
+<Base path="/author/kevin/">
+  <PageHead path="/author/kevin/" lead={`${AUTHOR.name}是一名${AUTHOR.bio}`} />
+  <div class="wrap"><div class="prose" style="padding-bottom:40px">
+    <h2>编辑原则</h2>
+    <ul><li>版本和字段以官方文档、源码标签和发布页为准，每篇列出来源。</li><li>没有实机操作过的步骤，不写成亲身经历。</li><li>没有证据时写“未确认”，不靠猜测补齐。</li><li>涉及推广合作的品牌，在品牌旁边直接写明。</li></ul>
+    <h2>资料怎样处理</h2>
+    <p>写作时会使用工具整理官方变更和检查示例，再对照原始页面核实。配置示例对照官方字段定义检查，完整的示例再用官方核心的 check 命令检查，没有启动核心或测试连接。细节见<a href="/methodology/">核实方法</a>。</p>
+    <h2>商业关系</h2>
+    <p>本站的机场链接有推广关系，灵动云由本站运营方自营。这些关系由网站统一披露，见<a href="/disclosure/">推广披露</a>。</p>
+    <h2>联系</h2>
+    <p>内容纠错和建议发到 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>。</p>
+    <h2>全部文章</h2>
+    <ul><li><a href="/providers/speed-tests/">{routeOf('/providers/speed-tests/').h1}</a>，更新于 {PAGE_UPDATED['/providers/speed-tests/']}</li>{list.map((a) => <li><a href={a.data.path}>{a.data.title}</a>，更新于 {day(a.data.updatedAt)}</li>)}</ul>
+  </div></div>
+</Base>

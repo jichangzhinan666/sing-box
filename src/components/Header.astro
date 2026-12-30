@@ -1,0 +1,24 @@
+---
+import Mark from './Mark.astro';
+import { NAV, SITE } from '../data/site.ts';
+import { DEVICES } from '../data/clients.ts';
+import releases from '../data/releases.json';
+const here = Astro.url.pathname;
+// 平台指南归在下载中心；其余取最长的匹配，避免 /guide/start/ 同时点亮“知识百科”
+const section = DEVICES.some((d) => here.startsWith(d.path)) ? '/download/' : NAV.map((n) => n.path).filter((p) => here.startsWith(p)).sort((a, b) => b.length - a.length)[0];
+---
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><Mark /><span><b>{SITE.name}</b><span>{SITE.sub}</span></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      {NAV.map((n) => <a href={n.path} aria-current={here === n.path ? 'page' : n.path === section ? 'true' : undefined}>{n.label}</a>)}
+      <a class="ext" href={SITE.docs} rel="noopener">官方文档</a>
+      <a class="ext" href={releases.source} rel="noopener">官方发布</a>
+      <a class="find" href="/search/">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="m11 11 4 4" stroke="currentColor" stroke-width="1.8" /></svg>
+        搜索
+      </a>
+    </nav>
+  </div>
+</header>

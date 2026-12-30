@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { PROVIDERS, RELATION, isIndexable, logoOf } from '../../data/providers.ts';
+import { SITE_PICK } from '../../data/provider-order.ts';
+import { SPEED_PATH, speedOf } from '../../data/speed-tests.ts';
+import { EVIDENCE_LABEL, PERIOD_LABEL, evidenceKey, lowestAmortized, lowestMonthly, perMonth, yuan, type Plan, type Provider } from '../../lib/pricing.ts';
+
+export function getStaticPaths() {
+  return PROVIDERS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Provider };
+const path = `/providers/${p.slug}/`;
+const key = evidenceKey(p);
+const c = p.compatibility[0]!;
+const m = lowestMonthly(p.plans);
+const a = lowestAmortized(p.plans);
+const logo = logoOf(p);
+const speed = speedOf(p.slug);
+const of = (k: Plan['kind']) => p.plans.filter((x) => x.kind === k);
+const cycle = Map.groupBy(of('cycle'), (x) => x.name);
+const periods = (['month', 'quarter', 'half-year', 'year', 'two-year', 'three-year'] as const).filter((q) => of('cycle').some((x) => x.period === q));
+const packs = [...of('annual-pack'), ...of('one-time'), ...of('custom')];
+const noteOf = (rows: Plan[]) => [...new Set(rows.map((r) => r.restrictions).filter(Boolean))].join('；');
+const verified = key === 'owner-verified';
+const answer = verified
+  ? `可以。站长核实过，${p.name}的订阅是原生 sing-box JSON，导入 sing-box 客户端后能连接。测试时的核心版本没有记录，购买前先确认它适配你用的版本。`
+  : key === 'mentioned'
+  ? `${p.name}的资料写明订阅可以用于 sing-box，但没有说明格式和适用版本，本站也没有实测。购买前要先向客服确认。`
+  : `目前没有资料能证明${p.name}的订阅可以直接用于 sing-box。资料写明可以导入的是 ${p.thirdPartyClients.join(' 和 ')}。`;
+const desc = `${p.name}支持 sing-box 吗？${verified ? '站长核实可用：订阅是原生 JSON，能导入并连接' : key === 'mentioned' ? '资料提到可用，但格式和版本未确认' : '目前没有适配资料'}。本页列出适配情况、${m ? `最低月付 ${yuan(m.priceCny)}、` : ''}各周期价格、设备限制、退款说明和推广关系。`;
+const FORMAT: Partial<Record<typeof c.format, string>> = { unknown: '未确认', 'native-json': '原生 sing-box JSON' };
+const result = (r: string) => (r === 'success' ? (verified ? '成功（站长核实）' : '成功') : '没有做');
+const facts: [string, string | null][] = [
+  ['协议', p.protocols.join('、')], ['节点地区', p.regions], ['线路说明', p.lineType], ['设备', p.deviceLimit], ['同时连接数上限', p.concurrencyLimit],
+  ['自带客户端平台', p.platforms], ['获取订阅链接', p.subscriptionAccess], ['付款方式', p.payment], ['试用', p.trial], ['退款', p.refund], ['客服', p.support],
+];
+---
+<Base path={path} title={`${p.name}支持 sing-box 吗？配置、版本与套餐`} description={desc} noindex={!isIndexable(p)} crumb={{ label: p.name, parent: '/providers/' }}>
+  <div class="wrap">
+    <Crumbs path="/providers/" last={{ label: p.name, path }} />
+    <header class="page-head">
+      <div class="who" style="margin-bottom:14px">
+        {logo && <Image src={logo} alt={`${p.name} 标志`} width={240} height={Math.round((240 * logo.height) / logo.width)} class="logo big" loading="eager" />}
+        <h1 style="margin:0">{p.name} <span class="nb">适配档案</span></h1>
+      </div>
+      <p class="lead">{answer}</p>
+      <div class="meta">{p.slug === SITE_PICK && <span class="tag pick-tag">本站第一推荐</span>}<span class={`tag ${EVIDENCE_LABEL[key].tone}`}>{EVIDENCE_LABEL[key].text}</span><span class={`tag ${p.relationship === 'site-owned' ? 'own' : ''}`}>{RELATION[p.relationship].text}</span><span>价格核对于 {p.planCheckedAt}</span></div>
+      <div class="btns" style="margin-top:18px"><a class="btn" href={p.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">前往服务商（推广）</a><a class="btn ghost" href="/providers/">返回对照表</a></div>
+      <p class="small muted" style="margin:10px 0 0">{RELATION[p.relationship].detail}{p.relationship === 'site-owned' && '请把这一点计入你的判断。'}</p>
+    </header>
+
+    <section aria-labelledby="fit" style="max-width:62rem">
+      <h2 id="fit">sing-box 适配情况</h2>
+      <div class="scroll" style="margin-top:14px"><table>
+        <tbody>
+          <tr><th scope="row">订阅格式</th><td>{FORMAT[c.format] ?? c.format}</td></tr>
+          <tr><th scope="row">原生 sing-box JSON</th><td>{c.nativeJson === null ? '未确认' : c.nativeJson ? '提供' : '不提供'}</td></tr>
+          <tr><th scope="row">客户端与核心版本</th><td>{c.coreVersion ?? (verified ? '没有记录' : '未确认')}</td></tr>
+          <tr><th scope="row">需要转换格式</th><td>{c.conversionRequired === null ? '未确认' : c.conversionRequired ? '需要' : '不需要'}</td></tr>
+          <tr><th scope="row">导入测试</th><td>{result(c.importResult)}</td></tr>
+          <tr><th scope="row">连接测试</th><td>{result(c.connectionResult)}</td></tr>
+          <tr><th scope="row">可导入客户端</th><td>{p.thirdPartyClients.join('、')}</td></tr>
+          <tr><th scope="row">{verified ? '站长确认日期' : '核对日期'}</th><td>{c.checkedAt}</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px">{c.scopeNote}</p>
+      {verified
+        ? <p>想用官方 sing-box 客户端，向客服要 sing-box 格式的订阅地址，再按<a href="/subscription/">订阅说明</a>添加为远程配置。拿到的如果是节点链接或 Clash 文件，说明给错了格式，对照<a href="/subscription/format-compare/">格式区别</a>可以分辨。</p>
+        : <p>想用官方 sing-box 客户端，先向客服要格式说明，再对照<a href="/subscription/format-compare/">订阅格式区别</a>判断手里的文件。</p>}
+    </section>
+
+    {speed && (
+      <section class="section" aria-labelledby="speed" style="padding-bottom:0;max-width:62rem">
+        <h2 id="speed">测速图说明了什么</h2>
+        <p style="margin-top:12px"><strong>{speed.headline}。</strong>{speed.card}</p>
+        {speed.evening && <p><strong>晚高峰慢很多。</strong>{speed.evening.date} {speed.evening.time}，{speed.evening.network}：{speed.evening.card}</p>}
+        <p><a href={`${SPEED_PATH}#${p.slug}`}>看{p.name}的测速图和逐项解读</a></p>
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="price" style="padding-bottom:0">
+      <h2 id="price">套餐价格</h2>
+      <p class="muted" style="margin-top:8px">{m && `按月付最低 ${yuan(m.priceCny)}（${m.name}，${m.trafficLabel}/月）。`}{a && `折合最低 ${yuan(perMonth(a)!)}/月，要一次付 ${yuan(a.priceCny)}（${a.name}，${PERIOD_LABEL[a.period]}）。`}以结算页为准。</p>
+      <div class="scroll"><table>
+        <caption class="sr">{p.name}周期套餐价格</caption>
+        <thead><tr><th scope="col">周期套餐</th><th scope="col">月流量</th>{periods.map((q) => <th scope="col">{PERIOD_LABEL[q]}</th>)}</tr></thead>
+        <tbody>{[...cycle].map(([name, rows]) => (
+          <tr><th scope="row">{name}{noteOf(rows) && <><br /><span class="small muted" style="font-weight:400">{noteOf(rows)}</span></>}</th><td>{rows[0]!.trafficLabel}</td>
+            {periods.map((q) => { const r = rows.find((x) => x.period === q); return <td>{r ? <>{yuan(r.priceCny)}{q !== 'month' && <><br /><span class="small muted">折合 {yuan(perMonth(r)!)}/月</span></>}</> : '无'}</td>; })}</tr>
+        ))}</tbody>
+      </table></div>
+      {packs.length > 0 && (
+        <div class="scroll" style="margin-top:16px"><table>
+          <caption class="sr">{p.name}其他套餐</caption>
+          <thead><tr><th scope="col">其他套餐</th><th scope="col">类型</th><th scope="col">流量</th><th scope="col">实付</th><th scope="col">说明</th></tr></thead>
+          <tbody>{packs.map((x) => <tr><th scope="row">{x.name}</th><td>{x.kind === 'annual-pack' ? '年付' : x.kind === 'one-time' ? '一次性流量' : '定制'}</td><td>{x.trafficLabel ? `${x.trafficLabel}${x.trafficPeriod === 'month' ? '/月' : ''}` : '以报价为准'}</td><td>{yuan(x.priceCny)}{x.kind === 'annual-pack' ? `/年，折合 ${yuan(perMonth(x)!)}/月` : x.kind === 'custom' ? '/月' : ''}</td><td>{x.restrictions ?? '无'}</td></tr>)}</tbody>
+        </table></div>
+      )}
+      {p.promotion && (
+        <p class="note" style="margin-top:16px"><strong>优惠码 <code>{p.promotion.code}</code></strong>，{p.promotion.discount}。适用：{p.promotion.scope}。{p.promotion.excludes && `不适用：${p.promotion.excludes}。`}{p.promotion.limit && `限制：${p.promotion.limit}。`}核对于 {p.promotion.verifiedAt}，能否使用以结算页为准。</p>
+      )}
+    </section>
+
+    <section class="section split" aria-labelledby="rule" style="padding-bottom:16px">
+      <div>
+        <h2 id="rule">使用条件</h2>
+        <dl class="stack" style="margin-top:14px">{facts.map(([k, v]) => <div><dt class="small muted">{k}</dt><dd style="margin:0">{v || '资料不足'}</dd></div>)}</dl>
+      </div>
+      <div>
+        <h2>买之前要知道</h2>
+        <ul style="margin-top:14px">{p.limits.map((l) => <li>{l}</li>)}<li>{verified ? '核实时没有记录 sing-box 版本，升级大版本前先确认订阅已跟上' : '没有证据证明订阅能直接用于 sing-box'}</li></ul>
+        {p.trafficRules.length > 0 && <><h3>流量规则</h3><ul>{p.trafficRules.map((t) => <li>{t}</li>)}</ul></>}
+      </div>
+    </section>
+    <p class="small muted" style="padding-bottom:24px">资料来源：{p.dataSource}，由站长整理。{verified ? 'sing-box 适配由站长核实，没有第三方复核。' : '本站没有购买或测试该服务。'}资料有误请到<a href="/contact/">联系页</a>反馈。</p>
+  </div>
+</Base>

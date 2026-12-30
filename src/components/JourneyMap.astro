@@ -1,0 +1,21 @@
+---
+/** 概念图：点节点看解释。没有脚本时六段解释全部显示。 */
+import { JOURNEY } from '../data/journey.ts';
+---
+<div class="jmap dark" data-jmap>
+  <ol class="jrail" aria-label="一次请求经过的环节">
+    {JOURNEY.map((n) => <li class={n.side ? 'side-node' : ''} data-step={n.key}><span data-node={n.key}><b>{n.name}</b><small>{n.side ? '按需发生' : n.en}</small></span></li>)}
+  </ol>
+  <p class="sr" role="status" data-said></p>
+  <div class="jinfo">
+    {JOURNEY.map((n) => (
+      <article data-node-info={n.key}>
+        <h3>{n.name}</h3>
+        <p>{n.role}</p>
+        <p class="myth"><b>常见误解</b>{n.myth}</p>
+        <a href={n.link[0]}>{n.link[1]}</a>
+      </article>
+    ))}
+  </div>
+  <p class="small jnote">教学示意。请求不一定走完每一步，DNS 也不一定在这个位置发生，具体看规则、版本和环境。</p>
+</div>

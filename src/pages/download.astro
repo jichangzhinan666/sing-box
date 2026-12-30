@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { DEVICES, DOWNLOADS } from '../data/clients.ts';
+import { SITE } from '../data/site.ts';
+import { PRE, releases } from '../lib/releases.ts';
+const id = (p: string) => `p-${p.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+const arch = [
+  ['Windows', '设置 → 系统 → 关于，看“系统类型”', 'x64 选 x64 或 amd64；ARM 选 arm64'],
+  ['macOS', '苹果菜单 → 关于本机，看芯片或处理器', 'Apple 芯片选 Apple；Intel 选 Intel；拿不准选 Universal'],
+  ['Linux', '终端运行 uname -m', 'x86_64 选 amd64；aarch64 选 arm64'],
+  ['Android', '多数近年的手机是 64 位 ARM', '选 arm64-v8a，拿不准选 universal'],
+  ['iPhone / iPad', '不用判断', '商店会自动提供合适的版本'],
+];
+---
+<Base path="/download/">
+  <PageHead path="/download/" checkedAt={releases.checkedAt} lead="本站不存放安装包。下面的链接通向官方发布页、应用商店，或官方文档列出的其他渠道。日常使用选稳定版的图形客户端，它已经带了核心，不用装两样。">
+    <span>稳定版 {releases.stable}</span>{PRE && <span>预发布版 {PRE}</span>}<span><a href={releases.source} rel="noopener">官方发布页</a></span><span><a href={`${SITE.docs}clients/`} rel="noopener">官方客户端文档</a></span>
+  </PageHead>
+  <div class="wrap">
+    <section aria-labelledby="pick">
+      <h2 id="pick" style="margin-bottom:14px">先看你的设备</h2>
+      <div class="devices">
+        {DEVICES.map((d) => (
+          <article class="card device">
+            <h3><a href={`#${id(d.platform)}`}>{d.name}</a></h3>
+            <p class="device-client">{d.client}</p>
+            <p style="margin:10px 0 14px">{d.need}。{d.how}。</p>
+            <p class="device-go btns"><a class="btn sm" href={d.path} aria-label={`${d.name}安装步骤`}>安装步骤</a></p>
+            <p class="small device-src"><a href={`#${id(d.platform)}`}>看 {d.name} 的全部文件</a></p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" style="padding-bottom:12px" aria-labelledby="decide">
+      <h2 id="decide">三个问题，决定下载哪一个</h2>
+      <div class="grid g3" style="margin-top:16px">
+        <div class="card"><h3>要窗口，还是只用终端？</h3><p>想点按钮导入配置、启动和看状态，选图形客户端。要写脚本、放在服务器上，或只想检查配置，选命令行核心。区别见<a href="/clients/">客户端怎么选</a>。</p></div>
+        <div class="card"><h3>处理器是哪种架构？</h3><p>装错架构，程序会打不开或提示不支持。先按下面的表查清楚，再认文件名里的标记。</p></div>
+        <div class="card"><h3>要稳定，还是试新功能？</h3><p>新手选稳定版。预发布版的字段和行为会变，适合愿意排查问题的人。先看<a href="/guide/stable-or-beta/">稳定版和 Beta 怎么选</a>。</p></div>
+      </div>
+      <div class="scroll" style="margin-top:16px"><table>
+        <thead><tr><th scope="col">系统</th><th scope="col">在哪里看架构</th><th scope="col">选哪个文件</th></tr></thead>
+        <tbody>{arch.map(([p, how, pick]) => <tr><th scope="row">{p}</th><td>{how}</td><td>{pick}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+
+    {DEVICES.map((d) => (
+      <section class="section" style="padding-block:28px 12px" aria-labelledby={id(d.platform)}>
+        <h2 id={id(d.platform)} style="margin-bottom:6px">{d.name}</h2>
+        <p class="muted" style="margin-bottom:14px">系统要求：{d.need}。安装和首次启动的步骤，看<a href={d.path}>{d.name}指南</a>。</p>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">类型</th><th scope="col">名称与文件</th><th scope="col">架构</th><th scope="col">通道</th><th scope="col">前往</th></tr></thead>
+          <tbody>
+            {DOWNLOADS.filter((x) => x.platform === d.platform).map((x) => (
+              <tr>
+                <td style="white-space:nowrap">{x.kind}</td>
+                <th scope="row">{x.name}{x.file && <><br /><code>{x.file}</code></>}<br /><span class="small muted" style="font-weight:400">{x.note}</span></th>
+                <td>{x.arch}</td>
+                <td><span class={`tag ${x.channel === '稳定版' ? 'ok' : 'warn'}`}>{x.channel}</span></td>
+                <td><a href={x.sourceUrl} rel="noopener" aria-label={`${x.name} ${x.arch}，前往 ${x.source}`}>{x.source}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </section>
+    ))}
+
+    <section class="section" style="padding-block:28px" aria-labelledby="hash">
+      <h2 id="hash">怎样确认文件没有被改过</h2>
+      <p style="margin-top:10px;max-width:50rem">GitHub 发布页给每个文件列出 SHA-256。下载后在 PowerShell 里算一次，和发布页上的值对比。PowerShell 显示大写，发布页是小写，前面还可能带 sha256:，这些不算差别；其余字符完全一致才安装。下面是 {releases.stable} 几个 Windows 文件的值，以发布页为准。</p>
+      <div class="term" style="margin-bottom:16px"><pre tabindex="0"><code>Get-FileHash .\SFW-{releases.stable}-x64.exe -Algorithm SHA256</code></pre></div>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">文件</th><th scope="col">SHA-256</th></tr></thead>
+        <tbody>{DOWNLOADS.filter((d) => d.sha256).map((d) => <tr><td><code>{d.file}</code></td><td class="hash">{d.sha256}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+    <section style="max-width:50rem;padding-bottom:32px">
+      <h2>下载之前</h2>
+      <p style="margin-top:10px">网盘、群文件和名字相近的应用都不是官方渠道。系统弹出安全警告时，先核对来源和校验值，不要为了安装关掉防护软件。</p>
+      <p>下载和安装都不需要登录本站，也不需要先买订阅。软件装好后还要有一份自己有权使用的配置，才能连到别处，从<a href="/guide/start/">认识 sing-box</a>开始看。</p>
+      <p class="small muted">sing-box 由 SagerNet 以开源许可证发布，许可条款见<a href={SITE.repo} rel="noopener">官方仓库</a>。</p>
+    </section>
+  </div>
+</Base>

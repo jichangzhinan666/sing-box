@@ -1,0 +1,178 @@
+{
+  "id": "civetnet",
+  "name": "灵猫网络",
+  "englishName": "CivetNet",
+  "slug": "civetnet",
+  "logoPath": "civetnet.webp",
+  "founded": "2026 年",
+  "officialUrl": null,
+  "affiliateUrl": "https://vip02.civetaff.com/#/?code=V5tYYZpW",
+  "relationship": "affiliate",
+  "planCheckedAt": "2026-12-09",
+  "dataSource": "机场资料库 2026-12-23",
+  "plans": [
+    {
+      "name": "Small",
+      "restrictions": null,
+      "sourceRef": "机场资料库 2026-12-23 · 灵猫网络 · 三、套餐与价格",
+      "verifiedAt": "2026-12-09",
+      "kind": "cycle",
+      "trafficGb": 150,
+      "trafficLabel": "150 GB",
+      "trafficPeriod": "month",
+      "period": "month",
+      "periodMonths": 1,
+      "priceCny": 25
+    },
+    {
+      "name": "Small",
+      "restrictions": null,
+      "sourceRef": "机场资料库 2026-12-23 · 灵猫网络 · 三、套餐与价格",
+      "verifiedAt": "2026-12-09",
+      "kind": "cycle",
+      "trafficGb": 150,
+      "trafficLabel": "150 GB",
+      "trafficPeriod": "month",
+      "period": "quarter",
+      "periodMonths": 3,
+      "priceCny": 65
+    },
+    {
+      "name": "Small",
+      "restrictions": null,
+      "sourceRef": "机场资料库 2026-12-23 · 灵猫网络 · 三、套餐与价格",
+      "verifiedAt": "2026-12-09",
+      "kind": "cycle",
+      "trafficGb": 150,
+      "trafficLabel": "150 GB",
+      "trafficPeriod": "month",
+      "period": "year",
+      "periodMonths": 12,
+      "priceCny": 195
+    },
+    {
+      "name": "Big",
+      "restrictions": null,
+      "sourceRef": "机场资料库 2026-12-23 · 灵猫网络 · 三、套餐与价格",
+      "verifiedAt": "2026-12-09",
+      "kind": "cycle",
+      "trafficGb": 300,
+      "trafficLabel": "300 GB",
+      "trafficPeriod": "month",
+      "period": "month",
+      "periodMonths": 1,
+      "priceCny": 45
+    },
+    {
+      "name": "Big",
+      "restrictions": null,
+      "sourceRef": "机场资料库 2026-12-23 · 灵猫网络 · 三、套餐与价格",
+      "verifiedAt": "2026-12-09",
+      "kind": "cycle",
+      "trafficGb": 300,
+      "trafficLabel": "300 GB",
+      "trafficPeriod": "month",
+      "period": "quarter",
+      "periodMonths": 3,
+      "priceCny": 125
+    },
+    {
+      "name": "Big",
+      "restrictions": null,
+      "sourceRef": "机场资料库 2026-12-23 · 灵猫网络 · 三、套餐与价格",
+      "verifiedAt": "2026-12-09",
+      "kind": "cycle",
+      "trafficGb": 300,
+      "trafficLabel": "300 GB",
+      "trafficPeriod": "month",
+      "period": "year",
+      "periodMonths": 12,
+      "priceCny": 295
+    },
+    {
+      "name": "年付小包",
+      "restrictions": null,
+      "sourceRef": "机场资料库 2026-12-23 · 灵猫网络 · 三、套餐与价格",
+      "verifiedAt": "2026-12-09",
+      "kind": "annual-pack",
+      "trafficGb": 45,
+      "trafficLabel": "45 GB",
+      "trafficPeriod": "month",
+      "period": "year",
+      "periodMonths": 12,
+      "priceCny": 85
+    },
+    {
+      "name": "大流量定制",
+      "restrictions": "直播、电商专线",
+      "sourceRef": "机场资料库 2026-12-23 · 灵猫网络 · 三、套餐与价格",
+      "verifiedAt": "2026-12-09",
+      "kind": "custom",
+      "trafficGb": null,
+      "trafficLabel": null,
+      "trafficPeriod": null,
+      "period": "month",
+      "periodMonths": 1,
+      "priceCny": 999
+    }
+  ],
+  "priceSourceUrl": null,
+  "promotion": {
+    "code": "lingmao",
+    "discount": "8 折",
+    "scope": "Small、Big",
+    "excludes": "年付小包",
+    "limit": null,
+    "verifiedAt": "2026-12-09"
+  },
+  "protocols": [
+    "Shadowsocks",
+    "VLESS"
+  ],
+  "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+  "lineType": "全 IPLC 专线",
+  "thirdPartyClients": [
+    "sing-box",
+    "Clash",
+    "Shadowrocket"
+  ],
+  "subscriptionAccess": "购买套餐后联系客服，即可开通第三方客户端使用",
+  "platforms": "Windows、macOS、iOS、Android",
+  "deviceLimit": "不限同时在线设备数",
+  "deviceUnlimited": true,
+  "concurrencyLimit": null,
+  "trafficRules": [
+    "按订单日每月自动重置流量",
+    "流量用完可购买加油包补充",
+    "不限速，最大带宽 1000Mbps"
+  ],
+  "refund": "未公布正式退款条款，需咨询客服",
+  "refundPolicyUrl": null,
+  "trial": "无免费试用",
+  "payment": "支付宝、微信",
+  "support": "在线客服、工单（增加节点需提交工单）",
+  "compatibility": [
+    {
+      "format": "native-json",
+      "clientName": null,
+      "guiVersion": null,
+      "coreVersion": null,
+      "platform": null,
+      "nativeJson": true,
+      "conversionRequired": false,
+      "evidenceStatus": "owner-verified",
+      "importResult": "success",
+      "connectionResult": "success",
+      "checkedAt": "2026-12-29",
+      "sourceUrls": [],
+      "redactedEvidence": [],
+      "scopeNote": "站长核实：订阅是原生 sing-box JSON，导入 sing-box 客户端后连接成功。测试时的客户端、核心版本和系统没有记录，也没有第三方复核。"
+    }
+  ],
+  "mentionsSingBox": false,
+  "limits": [
+    "主力套餐只有两档",
+    "没有公布正式退款条款"
+  ],
+  "publish": true
+}

@@ -1,0 +1,23 @@
+---
+import { SITE } from '../data/site.ts';
+import releases from '../data/releases.json';
+const cols: { h: string; l: [string, string][] }[] = [
+  { h: '学习', l: [['/guide/start/', '认识 sing-box'], ['/guide/', '知识百科'], ['/config/', '配置实验室'], ['/config/templates/', '配置模板'], ['/tools/config-check/', '配置检查器'], ['/troubleshooting/', '故障排查'], ['/glossary/', '术语库']] },
+  { h: '软件', l: [['/download/', '下载中心'], ['/clients/', '客户端怎么选'], ['/updates/', '版本记录'], ['/migration/', '版本迁移'], ['/faq/', '常见问题']] },
+  { h: '订阅与服务', l: [['/subscription/', '订阅与本地配置'], ['/subscription/format-compare/', '格式对比'], ['/providers/', '兼容机场'], ['/providers/speed-tests/', '测速图解读'], ['/disclosure/', '推广披露']] },
+  { h: '本站', l: [['/about/', '关于本站'], ['/author/kevin/', '维护者凯文'], ['/methodology/', '核实方法'], ['/privacy/', '隐私说明'], ['/contact/', '联系与勘误'], ['/sitemap.xml', '网站地图']] },
+  { h: '官方来源', l: [[SITE.docs, '官方文档'], [SITE.repo, 'GitHub 仓库'], [releases.source, '官方发布页']] },
+];
+---
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="cols">
+      {cols.map((c) => <nav aria-label={c.h}><h2>{c.h}</h2><ul>{c.l.map(([p, t]) => <li><a href={p} rel={p.startsWith('http') ? 'noopener' : undefined}>{t}</a></li>)}</ul></nav>)}
+    </div>
+    <div class="decl">
+      <p>{SITE.declaration}</p>
+      <p>{SITE.affiliateNote}</p>
+      <p>版本资料核实于 {releases.checkedAt}，当时的稳定版为 {releases.stable}。</p>
+    </div>
+  </div>
+</footer>

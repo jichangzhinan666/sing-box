@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { logoOf, RELATION } from '../data/providers.ts';
+import { SITE_PICK } from '../data/provider-order.ts';
+import { EVIDENCE_LABEL, PERIOD_LABEL, evidenceKey, lowestAmortized, lowestMonthly, perMonth, yuan, type Provider } from '../lib/pricing.ts';
+interface Props { rows: Provider[]; caption: string }
+const { rows, caption } = Astro.props;
+const maxTraffic = (p: Provider) => Math.max(...p.plans.filter((x) => x.kind === 'cycle').map((x) => x.trafficGb ?? 0));
+---
+<div class="scroll">
+  <table class="matrix">
+    <caption class="sr">{caption}</caption>
+    <thead><tr><th scope="col">服务</th><th scope="col">sing-box 适配</th><th scope="col">可导入客户端</th><th scope="col">最低月付</th><th scope="col">折合最低</th><th scope="col">设备与协议</th><th scope="col">操作</th></tr></thead>
+    <tbody>
+      {rows.map((p) => {
+        const key = evidenceKey(p);
+        const ev = EVIDENCE_LABEL[key];
+        const m = lowestMonthly(p.plans);
+        const a = lowestAmortized(p.plans);
+        const logo = logoOf(p);
+        return (
+          <tr data-row data-evidence={key} data-native={p.compatibility.some((c) => c.nativeJson === true) ? '1' : '0'} data-clients={p.thirdPartyClients.join(' ').toLowerCase()} data-platforms={(p.platforms ?? '').toLowerCase()} data-price={m?.priceCny ?? ''} data-amortized={a ? perMonth(a) : ''} data-traffic={maxTraffic(p)}>
+            <td class="full">
+              <div class="who">
+                {logo ? <Image src={logo} alt={`${p.name} 标志`} width={168} height={Math.round((168 * logo.height) / logo.width)} class="logo" loading="lazy" /> : <span class="logo txt" aria-hidden="true">{p.name[0]}</span>}
+                <div><a href={`/providers/${p.slug}/`}>{p.name}</a><br /><span class={`tag ${p.relationship === 'site-owned' ? 'own' : ''}`}>{RELATION[p.relationship].text}</span>{p.slug === SITE_PICK && <><br /><span class="tag pick-tag">本站第一推荐</span></>}</div>
+              </div>
+            </td>
+            <td data-l="sing-box 适配"><div><span class={`tag ${ev.tone}`}>{ev.text}</span><br /><span class="small muted">{key === 'owner-verified' && <>原生 JSON<br /></>}<span class="nb">{key === 'owner-verified' ? '站长确认于' : '核对于'} {p.compatibility[0]!.checkedAt}</span></span></div></td>
+            <td data-l="可导入"><div>{p.thirdPartyClients.join('、')}</div></td>
+            <td data-l="最低月付"><div class="price">{m ? <><span class="amt"><b>{yuan(m.priceCny)}</b>/月</span><br /><span class="small muted">{m.trafficLabel}/月</span></> : '资料不足'}</div></td>
+            <td data-l="折合最低"><div class="price">{a ? <><span class="amt"><b>{yuan(perMonth(a)!)}</b>/月</span><br /><span class="small muted">{PERIOD_LABEL[a.period]}实付 {yuan(a.priceCny)}，{a.trafficLabel}/月{/限量/.test(a.name) && '，限量款'}</span></> : '资料不足'}</div></td>
+            <td data-l="设备与协议"><div>{p.deviceUnlimited ? '不限同时在线' : (p.deviceLimit ?? '资料不足')}<br /><span class="small muted">{p.protocols.join('、')}</span></div></td>
+            <td class="full"><div class="btns" style="gap:8px"><a class="btn sm ghost" href={`/providers/${p.slug}/`} aria-label={`${p.name}适配档案`}>看档案</a><a class="btn sm" href={p.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label={`前往${p.name}（推广）`}>前往服务商（推广）</a></div></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,21 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import { KIND, type SpeedTest } from '../data/speed-tests.ts';
+interface Props { test: SpeedTest; name: string; thumb?: boolean; sizes: string }
+const { test, name, thumb = false, sizes } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/speed/*.webp', { eager: true });
+const src = files[`../assets/speed/${test.slug}.webp`]?.default;
+if (!src) throw new Error(`缺少测速图：src/assets/speed/${test.slug}.webp`);
+const alt = `${name}测速图：${test.headline}`;
+const widths = (thumb ? [360, 640, 960] : [480, 800, 1200]).filter((w) => w < src.width);
+const full = thumb ? null : await getImage({ src, width: src.width, format: 'webp', quality: 88 });
+---
+{thumb
+  ? <Image src={src} alt={alt} widths={widths} sizes={sizes} class="shot" loading="lazy" />
+  : (
+    <figure class="speed-fig">
+      <Image src={src} alt={alt} widths={[...widths, src.width]} sizes={sizes} loading="lazy" />
+      <figcaption class="small muted">{KIND[test.kind].label}。工具：{test.tool}。测试时间：{test.testedAt ?? '图上没有写'}。<a href={full!.src}>打开大图</a></figcaption>
+    </figure>
+  )}

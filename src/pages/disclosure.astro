@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { PROVIDERS, RELATION } from '../data/providers.ts';
+const own = PROVIDERS.filter((p) => p.relationship === 'site-owned');
+const aff = PROVIDERS.filter((p) => p.relationship === 'affiliate');
+---
+<Base path="/disclosure/">
+  <PageHead path="/disclosure/" checkedAt="2026-12-29" lead="机场页面里标着“推广”的链接，会给本站带来收入。这里列出全部关系。" />
+  <div class="wrap"><div class="prose" style="padding-bottom:40px">
+    <h2>自营</h2>
+    <p><strong>{own.map((p) => p.name).join('、')}</strong>由本站运营方自营，存在直接利益关系。它在列表和档案里都带有“{RELATION['site-owned'].text}”标记。{PROVIDERS[0]!.relationship === 'site-owned' && `${PROVIDERS[0]!.name}默认排在第一位，这个位置由站长安排，不是评测得出的名次。`}</p>
+    <p>灵动云同时是“本站第一推荐”。这是站长对自营品牌的推荐，不是独立评测的结论，也不是测速排名。</p>
+    <h2>推广合作</h2>
+    <p>通过这些品牌的链接购买，本站可能获得佣金：{aff.map((p) => p.name).join('、')}。</p>
+    <h2>会影响什么</h2>
+    <p>收录哪些品牌会受影响：目前列出的都是站长有合作或自营关系的服务，不代表市场全貌。</p>
+    <p>默认顺序也会受影响：由站长编排，不是测试名次。想按价格或流量比较，可以在<a href="/providers/">对照表</a>里改排序。</p>
+    <p>适配核实由站长完成，没有第三方复核。被核实的都是自营或合作品牌，请把这一点计入判断。核实依据和没有记录的信息，每家档案里都写明。</p>
+    <h2>不影响什么</h2>
+    <ul><li>价格。按资料库原样列出，折合月价用同一个公式计算。</li><li>sing-box 教程。教程不要求你购买任何服务。</li></ul>
+    <h2>与 sing-box 的关系</h2>
+    <p>本站没有得到 sing-box 项目的授权、赞助或背书。官方核心和客户端可以从官方渠道免费获取，不需要通过本站购买任何东西。</p>
+    <p>推广链接都带有 <code>sponsored</code> 标记，按钮文字写明“推广”。查看<a href="/providers/">机场适配中心</a>。</p>
+  </div></div>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE, AUTHOR } from '../data/site.ts';
+---
+<Base path="/about/">
+  <PageHead path="/about/" lead="一个独立的 sing-box 中文学习与下载指引站。帮你找到官方软件，看懂配置文件，出错时知道先查哪里。" />
+  <div class="wrap"><div class="prose" style="padding-bottom:40px">
+    <p class="note">{SITE.declaration}</p>
+    <p>本站早先的名字是“sing-box机场”，现在以下载指引和配置知识为主，订阅服务资料放在次要位置。</p>
+    <h2>为什么做这个站</h2>
+    <p>sing-box 更新快，几乎每个大版本都会移除一批旧写法。中文资料里混着很多过时的配置，照抄就报错。我们把字段、版本和报错对应起来，写明每条说法的出处和核实日期。</p>
+    <h2>写什么</h2>
+    <ul><li>官方核心与客户端的获取渠道、系统要求和版本变化</li><li>配置字段的中文说明、示例和迁移对照</li><li>配置报错、启动失败、DNS 与网络问题的检查步骤</li><li>机场订阅的格式和适配证据</li></ul>
+    <h2>不做什么</h2>
+    <ul><li>不提供安装包、节点、订阅转换或代购</li><li>不把没有验证的服务写成兼容 sing-box</li><li>不给服务打分，也不承诺速度和稳定性</li></ul>
+    <h2>谁在写</h2>
+    <p>内容由<a href={AUTHOR.path}>{AUTHOR.name}</a>整理和编辑。教程对照官方文档写成，目前没有实机操作记录，页面会写明检查到了哪一步。具体标准见<a href="/methodology/">核实方法</a>。</p>
+    <h2>网站怎样维持</h2>
+    <p>机场页面的部分链接带有推广关系，其中灵动云由本站运营方自营。名单和影响范围写在<a href="/disclosure/">推广披露</a>里。</p>
+  </div></div>
+</Base>

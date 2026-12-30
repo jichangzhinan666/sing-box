@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { TARGETS, MAX_BYTES } from '../../lib/config-check.ts';
+import sample from '../../data/templates/split-dns.json?raw';
+---
+<Base path="/tools/config-check/">
+  <PageHead path="/tools/config-check/" lead="粘贴配置，找出 JSON 语法错误、对不上的标签和过时的字段。全部在你的浏览器里完成，不上传、不保存，也不会打开订阅链接。" />
+  <div class="wrap">
+    <p class="note warn"><strong>通过检查只说明结构没发现问题。</strong>核心能不能启动、线路能不能连上，要用官方核心和真实网络验证。</p>
+    <noscript><p class="note" style="margin-top:14px">检查器需要 JavaScript。没有它也可以在终端运行 <code>sing-box check -c config.json</code>，或按<a href="/troubleshooting/invalid-config/">配置错误排查</a>逐项核对。</p></noscript>
+    <div class="checker" data-checker style="margin-top:18px">
+      <div>
+        <div class="btns" style="margin-bottom:12px;align-items:end">
+          <div class="field" style="flex:1 1 14rem"><label for="ver">你的核心版本</label><select id="ver">{TARGETS.map((t) => <option value={t.id}>{t.label}</option>)}</select></div>
+          <button class="btn ghost sm" type="button" data-act="open">打开本地文件</button>
+          <button class="btn ghost sm" type="button" data-act="broken">载入有错的示例</button>
+          <input type="file" accept=".json,.txt,application/json" class="sr" tabindex="-1" aria-label="选择配置文件" data-file />
+        </div>
+        <label for="src" class="sr">配置内容</label>
+        <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="src-help">{sample}</textarea>
+        <p id="src-help" class="small muted">上限 {MAX_BYTES / 1024} KB。预填的是安全示例，可以直接改。</p>
+        <div class="btns"><button class="btn" type="button" data-act="check">检查配置</button><button class="btn ghost" type="button" data-act="clear">清空</button><button class="btn ghost" type="button" data-act="redact">生成脱敏副本</button></div>
+      </div>
+      <section class="card" aria-labelledby="res">
+        <h2 id="res" style="font-size:1.25rem">检查结果</h2>
+        <div data-out role="status" aria-live="polite"><p class="muted" style="margin-top:8px">还没有检查。选好版本，点“检查配置”。</p></div>
+      </section>
+    </div>
+    <section class="section" aria-labelledby="scope">
+      <div class="split">
+        <div>
+          <h2 id="scope">它会查什么</h2>
+          <ul>
+            <li>JSON 语法，并给出行号和列号</li>
+            <li>顶层模块名称，以及该用数组还是对象</li>
+            <li>同类标签是否重复，出站和端点放在一起算</li>
+            <li>路由、DNS、分组引用的标签是否存在</li>
+            <li>规则动作、规则类型和规则集格式是否写对</li>
+            <li>多个 DNS 服务器时，域名由谁解析有没有写明</li>
+            <li>已弃用和已移除的字段，附改法</li>
+            <li>1.14.12 与 1.15.0-beta.7 官方清单里没有的字段</li>
+            <li>对外开放的监听地址、没有密钥的控制接口</li>
+          </ul>
+        </div>
+        <div>
+          <h2>它不会做什么</h2>
+          <ul>
+            <li>不检查每个字段的取值是否合理</li>
+            <li>不启动核心，也不测试连接</li>
+            <li>不下载规则集或订阅，不读取剪贴板</li>
+            <li>不认识的字段只提示“需人工复核”，不断定它有错</li>
+            <li>选 1.13、1.12 时没有完整字段清单，不核对未知字段</li>
+          </ul>
+          <p>脱敏副本默认遮掉所有认不出的内容，只留下结构、标签、规则条件、内网地址和端口。自己起的标签如果含有姓名或服务器名，要自己改掉。</p>
+          <p>看不懂结果，可以读<a href="/troubleshooting/invalid-config/">为什么配置校验失败</a>；旧字段的改法在<a href="/migration/">版本迁移</a>。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    import '../../scripts/checker.ts';
+  </script>
+</Base>

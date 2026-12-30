@@ -1,0 +1,59 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "lan-dns",
+        "server": "192.0.2.53"
+      },
+      {
+        "type": "https",
+        "tag": "secure-dns",
+        "server": "dns.example.com",
+        "domain_resolver": "lan-dns"
+      }
+    ],
+    "rules": [
+      {
+        "domain_suffix": ["home.example.org"],
+        "action": "route",
+        "server": "lan-dns"
+      }
+    ],
+    "final": "secure-dns"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "local-in",
+      "listen": "127.0.0.1",
+      "listen_port": 2080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "action": "resolve"
+      }
+    ],
+    "final": "direct",
+    "default_domain_resolver": "lan-dns"
+  }
+}

@@ -1,0 +1,15 @@
+---
+import Crumbs from './Crumbs.astro';
+import { routeOf } from '../data/routes.ts';
+interface Props { path: string; lead: string; checkedAt?: string }
+const { path, lead, checkedAt } = Astro.props;
+const r = routeOf(path);
+---
+<div class="wrap">
+  <Crumbs path={path} />
+  <header class="page-head">
+    <h1>{r.h1}</h1>
+    <p class="lead" set:html={lead.replaceAll('sing-box', '<span class="nb">sing-box</span>')} />
+    <div class="meta">{checkedAt && <span>核实日期 <time datetime={checkedAt}>{checkedAt}</time></span>}<slot /></div>
+  </header>
+</div>

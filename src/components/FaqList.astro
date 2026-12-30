@@ -1,0 +1,8 @@
+---
+import { inlineLinks } from '../data/knowledge.ts';
+interface Props { items: { q: string; a: string }[]; open?: boolean }
+const { items, open = false } = Astro.props;
+---
+<div class="faq">
+  {items.map((f) => <details class="fold" open={open}><summary>{f.q}</summary><p set:html={inlineLinks(f.a)} /></details>)}
+</div>

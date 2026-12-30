@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { GLOSSARY } from '../data/knowledge.ts';
+import { routeOf } from '../data/routes.ts';
+---
+<Base path="/glossary/">
+  <PageHead path="/glossary/" checkedAt="2026-12-29" lead="读教程或日志时遇到不认识的词，在这里查一句话解释，再点进去看详细说明。" />
+  <div class="wrap" style="padding-bottom:32px">
+    <div class="scroll" style="max-width:62rem"><table class="matrix">
+      <thead><tr><th scope="col">术语</th><th scope="col">解释</th><th scope="col">详细说明</th></tr></thead>
+      <tbody>{GLOSSARY.map((t) => <tr><td data-l="术语" style="white-space:nowrap"><div><strong>{t.term}</strong>{t.alias && <><br /><code>{t.alias}</code></>}</div></td><td data-l="解释">{t.text}</td><td data-l="详细"><a href={t.path}>{routeOf(t.path).label}</a></td></tr>)}</tbody>
+    </table></div>
+  </div>
+</Base>

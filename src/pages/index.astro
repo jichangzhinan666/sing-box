@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroJourney from '../components/HeroJourney.astro';
+import DeviceHub from '../components/DeviceHub.astro';
+import JourneyMap from '../components/JourneyMap.astro';
+import Bench from '../components/Bench.astro';
+import FaqList from '../components/FaqList.astro';
+import SpeedHome from '../components/SpeedHome.astro';
+import { FAQ } from '../data/knowledge.ts';
+import { PATHS, STEPS } from '../data/journey.ts';
+import { PROVIDERS } from '../data/providers.ts';
+import { routeOf } from '../data/routes.ts';
+import { SITE, PLATFORM_LABEL, day } from '../data/site.ts';
+import { PRE, itemOf, lineNote, releases } from '../lib/releases.ts';
+
+const faq = FAQ.filter((f) => f.home);
+const PICKED = ['/guide/start/', '/guide/compare/', '/config/structure/', '/config/dns/', '/troubleshooting/network/', '/guide/stable-or-beta/'];
+const all = await getCollection('articles', (a) => !a.data.draft);
+const picked = PICKED.map((p) => all.find((a) => a.data.path === p)!);
+const stable = itemOf(releases.stable);
+const pre = PRE ? itemOf(PRE) : null;
+const changes = releases.items.filter((i) => i.impact && i.points.length).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 4);
+const tag = (v: string) => `${SITE.repo}/releases/tag/v${v}`;
+const owned = PROVIDERS.filter((p) => p.relationship === 'site-owned').map((p) => p.name).join('、');
+---
+<Base path="/" faq={faq}>
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1 id="h1"><span>认识 sing-box，</span><span>从下载到掌握<span>网络配置</span></span></h1>
+        <p class="spirit">{SITE.spirit}</p>
+        <p class="lead">sing-box 是面向多种网络代理场景的通用代理平台，可通过配置管理入站、出站、DNS 与路由规则，并在不同设备上提供对应的客户端或核心程序。初次接触，先确认自己的设备和下载来源，再了解软件运行、配置和连接问题。</p>
+        <p class="lead2">Windows、Android、iOS、macOS 与 Linux 下载指引，从安装到配置，一步步学会。</p>
+        <div class="btns"><a class="btn" href="#download">选择设备下载</a><a class="btn ghost" href="#what">认识 sing-box</a><a class="plainlink" href="#lab">配置实验室</a></div>
+        <p class="remark">独立学习指南，软件来自官方分发渠道；品牌订阅资料与软件下载独立。</p>
+      </div>
+      <HeroJourney />
+    </div>
+    <div class="verbar">
+      <dl class="wrap">
+        <div><dt>稳定版</dt><dd><a href={tag(stable.version)} rel="noopener"><b class="mono">{stable.version}</b></a><span>{stable.publishedAt} 发布</span></dd></div>
+        <div><dt>预发布版</dt><dd>{pre ? <><a href={tag(pre.version)} rel="noopener"><b class="mono">{pre.version}</b></a><span>{pre.publishedAt} 发布</span></> : <span>目前没有比稳定版更新的</span>}</dd></div>
+        <div><dt>核对日期</dt><dd><time datetime={releases.checkedAt}>{releases.checkedAt}</time><span>之后的新版以官方为准</span></dd></div>
+        <div><dt>官方来源</dt><dd><a href={releases.source} rel="noopener">GitHub 发布页</a><a href={SITE.docs} rel="noopener">官方文档</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="download">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="download">sing-box 下载｜选择你的设备</h2><p>根据系统和架构查看官方分发方式。新手优先选择与设备兼容的稳定版本。</p></div>
+      <DeviceHub />
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="steps">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="steps">第一次使用 sing-box？从这六步开始</h2><p>按顺序看，每一步都能单独停下来。已经会用的，可以<a href="#lab">直接进入配置实验室</a>。</p></div>
+      <ol class="steps">{STEPS.map((s) => <li><h3>{s.h}</h3><p>{s.p}</p><a href={s.link[0]}>{s.link[1]}</a></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what">
+    <div class="wrap">
+      <div class="what">
+        <h2 id="what">什么是 sing-box？它在网络中扮演什么角色？</h2>
+        <div class="what-text">
+          <p>sing-box 是一个开源的通用代理平台。它读取一份配置，按里面写的规则接收网络请求，再决定每个请求是直接连接、交给某台服务器，还是拒绝。它不带服务器，也不是机场或 VPN 商家。装好软件，不会因此得到一条线路。</p>
+          <p>你会遇到两种形态。命令行核心真正处理请求，没有窗口。图形客户端把核心包起来，负责导入配置、申请系统权限和显示状态。能用哪些功能，要看版本、系统、配置和权限，同一份配置在手机和电脑上的表现可能不同。</p>
+          <p>它和 Clash 是不同的项目，配置和订阅格式不能默认通用。VPN 这个词更宽，可以指一类协议、系统里的一个接口，或一项商业服务。通常，代理只接管交给它的请求；VPN 会在系统里建一条隧道，多半接管整台设备，也可以只接管一部分。不管哪一种，经手流量的服务商都能看到一些信息，要单独判断能不能信任。</p>
+          <p>sing-box 能用 TUN 虚拟网卡接管流量，但 TUN 只负责把流量交过来，打开它不等于加密，也不等于匿名。</p>
+          <p>学会它的好处，是看得懂、也管得住自己的流量走向：哪些直连，哪些走指定出口，域名由谁解析。速度、安全和隐私取决于服务器、配置和使用习惯，软件本身不能保证。想看更细的对照，读<a href="/guide/compare/">sing-box、Clash 与 VPN 的区别</a>。</p>
+        </div>
+      </div>
+      <JourneyMap />
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="lab">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="lab">把 sing-box 配置拆开看</h2><p>不必从一整份 JSON 开始，先认识每一个字段及其实际作用。点代码里的一段，旁边会解释它做什么，前面的旅程图也会跟着亮。</p></div>
+      <Bench />
+      <p style="margin:20px 0 0">想继续练习：<a href="/config/">进入完整的配置实验室</a>，或看<a href="/config/templates/">按用途整理的配置示例</a>。</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ver">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="ver">sing-box 稳定版本、预发布版本与更新记录</h2><p>版本号和日期取自官方发布页，{releases.checkedAt} 核对。这是当天的记录，不会自动刷新。</p></div>
+      <div class="grid g2">
+        <div class="card"><p class="tags"><span class="tag ok">稳定版</span></p><h3><a href={tag(stable.version)} rel="noopener">{stable.version}</a></h3><p class="small muted">{stable.publishedAt} 发布</p><p>日常使用选它。{lineNote(stable.version)}</p><p><a href="/migration/">升级前查字段变化</a></p></div>
+        {pre && <div class="card"><p class="tags"><span class="tag warn">预发布版</span></p><h3><a href={tag(pre.version)} rel="noopener">{pre.version}</a></h3><p class="small muted">{pre.publishedAt} 发布</p><p>{lineNote(pre.version)}变化频繁，可能不兼容现有配置，不建议新手使用。</p><p><a href="/guide/stable-or-beta/">稳定版和 Beta 怎么选</a></p></div>}
+      </div>
+      <h3 style="margin:32px 0 14px">最近会影响到配置或安装的变化</h3>
+      <ol class="line changes">{changes.map((c) => <li class={c.channel === 'stable' ? 'key' : ''}><p><a class="mono" href={tag(c.version)} rel="noopener">{c.version}</a> <span class="small muted">{c.publishedAt}，{c.channel === 'stable' ? '稳定版' : '预发布版'}</span></p><p>{c.impact}</p></li>)}</ol>
+      <p><a href="/updates/">查看全部版本记录</a></p>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="learn">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="learn">从网络代理原理到 sing-box 进阶配置</h2><p>三条路径，各从一个真实问题开始。</p></div>
+      <div class="grid g3">
+        {PATHS.map((p) => <section class="card path"><h3>{p.h}</h3><p class="q">{p.q}</p><p>{p.core}</p><ul class="clean">{p.l.map((x) => <li><a href={x}>{routeOf(x).label}</a></li>)}</ul></section>)}
+      </div>
+      <h3 style="margin:36px 0 14px">先读这几篇</h3>
+      <div class="grid g3">
+        {picked.map((a) => <article class="card link"><h4><a href={a.data.path}>{a.data.title}</a></h4><p class="small">{a.data.searchIntent}</p><p class="small muted">{a.data.platforms.length >= 5 ? '全平台' : a.data.platforms.map((x) => PLATFORM_LABEL[x]).join('、')}，核心 {a.data.coreVersionRange}，更新于 {day(a.data.updatedAt)}</p></article>)}
+      </div>
+      <p style="margin:20px 0 0"><a href="/guide/">查看知识百科的全部内容</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sub">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="sub">sing-box 订阅与服务兼容性</h2></div>
+      <div class="split">
+        <div>
+          <p>软件和订阅是两回事。sing-box 负责处理流量，订阅是服务商给你的服务器资料。两者能不能配合，要看服务商提供的格式、协议、适用的核心版本和套餐条件，导入成功也不等于长期可用。学习本站内容、下载和安装软件，都不需要先买订阅。</p>
+          <p>确实需要服务时，先问清三件事：有没有 sing-box 格式的 JSON，适用哪个版本，能不能先按月试用。</p>
+          <p class="note">本站收录了 {PROVIDERS.length} 家服务的资料。{owned}由本站自营，其余是推广合作，部分链接可能产生佣金。收录不等于推荐。</p>
+        </div>
+        <ul class="clean rows">
+          <li><a href="/subscription/">订阅与本地配置有何不同</a><br /><span class="small muted">两种配置来源怎样更新、怎样保护凭据</span></li>
+          <li><a href="/subscription/format-compare/">手里的订阅是哪种格式</a><br /><span class="small muted">原生 JSON、Clash 与节点链接怎样分辨</span></li>
+          <li><a href="/providers/">服务兼容资料</a><br /><span class="small muted">{PROVIDERS.length} 家的格式依据、价格、限制和关系披露</span></li>
+          <li><a href="/disclosure/">推广与利益关系</a><br /><span class="small muted">哪些品牌与本站有关系，会影响什么</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <SpeedHome />
+
+  <section class="section band" aria-labelledby="faq">
+    <div class="wrap faq-in">
+      <div>
+        <h2 id="faq">sing-box 下载与使用常见问题</h2>
+        <p style="margin-top:10px">没有你的问题，可以看<a href="/faq/">全部问答</a>，或<a href="/search/">搜索报错文字</a>。</p>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="src">
+    <div class="wrap">
+      <h2 id="src">资料从哪里来</h2>
+      <p style="margin-top:10px;max-width:50rem">版本、字段和迁移内容对照<a href={SITE.docs} rel="noopener">官方文档</a>与 <a href={SITE.repo} rel="noopener">GitHub 仓库</a>整理，用自己的话解释。订阅服务资料来自站长整理的资料库。没有实机验证的内容会直接写明。了解<a href="/methodology/">核实方法</a>、<a href="/disclosure/">推广关系</a>和<a href="/privacy/">隐私说明</a>，发现错误请<a href="/contact/">告诉我们</a>。</p>
+    </div>
+  </section>
+</Base>

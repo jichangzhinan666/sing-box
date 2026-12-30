@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProviderTable from '../../components/ProviderTable.astro';
+import FaqList from '../../components/FaqList.astro';
+import { PROVIDERS, VERIFIED_PROVIDERS } from '../../data/providers.ts';
+import { EVIDENCE_LABEL, evidenceKey } from '../../lib/pricing.ts';
+import { orderNote } from '../../data/provider-order.ts';
+import { SITE } from '../../data/site.ts';
+import { SPEED_PATH, SPEED_TESTS } from '../../data/speed-tests.ts';
+const ok = VERIFIED_PROVIDERS.length;
+// 所有品牌都一样的条件筛不出东西，不显示
+const levels = [...new Set(PROVIDERS.map(evidenceKey))];
+const natives = new Set(PROVIDERS.map((p) => p.compatibility.some((c) => c.nativeJson === true)));
+const clients = [...new Set(PROVIDERS.flatMap((p) => p.thirdPartyClients))].filter((c) => PROVIDERS.some((p) => !p.thirdPartyClients.includes(c)));
+const dates = [...new Set(PROVIDERS.map((p) => p.planCheckedAt))].sort();
+const faq = [
+  { q: '“已核实 sing-box 适配”是怎么得出的？', a: `由站长核实：订阅是原生 sing-box JSON，导入 sing-box 客户端后连接成功。对照表里有 ${ok} 家是这样确认的。测试时的客户端、核心版本和系统没有记录，也没有第三方复核。这些品牌是本站的自营或合作品牌，请把这一点计入判断。` },
+  { q: '已经核实过，买之前还要确认什么？', a: '问清两件事：配置面向哪个核心版本；你的平台有没有限制。1.14 移除了旧 DNS 格式，按老版本生成的配置在新版上会启动失败。核实结果也不保证以后一直能用，建议先买最短的周期试。' },
+  { q: '折合月价为什么和月付差很多？', a: '折合月价是用长周期的总价除以月数，要一次付清才有这个价格。只想先试一个月，看“最低月付”那一列。' },
+];
+const asks = [
+  'sing-box 格式的订阅地址在哪里拿？和 Clash 的是同一个吗？',
+  '配置按哪个核心版本生成？1.14 稳定版能用吗？',
+  '官方客户端可以把它添加成远程配置并自动更新吗？',
+  '更新订阅时，会不会覆盖我自己改过的部分？',
+  '订阅地址泄露后怎样重置？',
+];
+---
+<Base path="/providers/" faq={faq}>
+  <PageHead path="/providers/" checkedAt="2026-12-29" lead={`收录 ${PROVIDERS.length} 家服务的 sing-box 适配情况和价格。站长核实过其中 ${ok} 家：订阅是原生 sing-box JSON，能导入并连接。测试时的核心版本没有记录，购买前先确认订阅适配你用的版本。`}>
+    <span>价格核对于 {dates.join('、')}</span>
+  </PageHead>
+  <div class="wrap">
+    <p class="note">{SITE.affiliateNote} <a href="/disclosure/">查看完整披露</a>。价格和优惠以服务商结算页为准。</p>
+    <p>其中 {SPEED_TESTS.length} 家有测速图，数字的意思和限制见<a href={SPEED_PATH}>测速图解读</a>。</p>
+    <section aria-labelledby="list" style="margin-top:28px">
+      <h2 id="list" style="margin-bottom:8px">适配与价格对照</h2>
+      <p class="muted">{orderNote(PROVIDERS)}<span data-sort-hint hidden>想按价格或流量看，可以在下面改排序。</span></p>
+      <form class="filters" data-filters hidden aria-label="筛选服务">
+        <div class="field"><label for="f-sort">排序</label><select id="f-sort"><option value="">本站默认顺序</option><option value="price">最低月付从低到高</option><option value="amortized">折合月价从低到高</option><option value="traffic">最高档流量从大到小</option></select></div>
+        {levels.length > 1 && <div class="field"><label for="f-evidence">适配情况</label><select id="f-evidence"><option value="">全部</option>{levels.map((k) => <option value={k}>{EVIDENCE_LABEL[k].text}</option>)}</select></div>}
+        {natives.size > 1 && <div class="field"><label for="f-native">原生 JSON</label><select id="f-native"><option value="">不限</option><option value="1">已核实提供</option></select></div>}
+        {clients.length > 1 && <div class="field"><label for="f-client">可导入客户端</label><select id="f-client"><option value="">不限</option>{clients.map((c) => <option value={c.toLowerCase()}>{c}</option>)}</select></div>}
+        <div class="field"><label for="f-platform">自带客户端平台</label><select id="f-platform"><option value="">不限</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="android">Android</option><option value="ios">iOS</option><option value="linux">Linux</option></select></div>
+        <div class="field"><label for="f-price">最低月付</label><select id="f-price"><option value="">不限</option><option value="20">¥20 以内</option><option value="25">¥25 以内</option><option value="30">¥30 以内</option></select></div>
+        <div class="field"><label for="f-traffic">最高档月流量</label><select id="f-traffic"><option value="">不限</option><option value="500">500 GB 以上</option><option value="1000">1000 GB 以上</option></select></div>
+        <div class="field" style="align-self:end"><button class="btn ghost" type="reset" style="width:100%">恢复默认</button></div>
+      </form>
+      <p class="small" data-count role="status" aria-live="polite">共 {PROVIDERS.length} 家</p>
+      <ProviderTable rows={PROVIDERS} caption="机场适配情况、价格与设备" />
+      <p class="note warn" data-empty hidden style="margin-top:14px">没有符合条件的服务。放宽一项条件，或点“恢复默认”。</p>
+      <p class="small muted" style="margin-top:12px">“折合最低”按长周期或年付套餐的总价除以月数计算，需要一次付清。一次性流量包不按月计算，见各家档案。</p>
+    </section>
+    <section class="section split" aria-labelledby="ask">
+      <div><h2 id="ask">购买前问客服这几句</h2><ol style="margin-top:12px">{asks.map((a) => <li>{a}</li>)}</ol><p>答复最好留文字记录。拿到配置样本后，先去掉密码和地址，再用<a href="/tools/config-check/">配置检查器</a>核对字段。</p></div>
+      <div><h2>适配情况怎么分</h2><ul style="margin-top:12px"><li><strong>已实测</strong>：导入并连接过，留有系统、客户端和核心版本的记录。</li><li><strong>已核实</strong>：站长确认能导入并连接，但没有留下版本记录。</li><li><strong>有公开文档</strong>：服务商的公开页面写明格式和用法。</li><li><strong>没有证据</strong>：资料没提到 sing-box，或没说清格式。</li></ul><p>导入成功、已经连接、长期稳定是三件事，分开记录。判断标准见<a href="/methodology/">核实方法</a>，格式怎么分辨见<a href="/subscription/format-compare/">格式对比</a>。</p></div>
+    </section>
+    <section aria-labelledby="pq" style="max-width:50rem;padding-bottom:32px"><h2 id="pq" style="margin-bottom:14px">常见疑问</h2><FaqList items={faq} open /></section>
+  </div>
+  <script>
+    import '../../scripts/filters.ts';
+  </script>
+</Base>

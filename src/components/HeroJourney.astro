@@ -1,0 +1,26 @@
+---
+/** 首屏原创示意：一次请求从设备出发，经过路由选择出口，到达目标。纯 SVG，动画只播两遍，约 5 秒后停在静态画面。 */
+const viaProxy = 'M112 214H262C322 214 306 304 362 304C424 304 404 214 452 214';
+const viaDirect = 'M262 214C322 214 306 124 362 124C424 124 404 214 452 214';
+---
+<figure class="journey">
+  <svg viewBox="0 0 520 400" role="img" aria-labelledby="j-title">
+    <title id="j-title">概念示意：设备发出的请求进入 sing-box，经过入站和路由，由直连或代理出站送到目标服务；DNS 在需要时参与</title>
+    <defs>
+      <pattern id="j-mesh" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#b5d67c" stroke-opacity=".09" /></pattern>
+      <linearGradient id="j-plane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5d67c" stop-opacity=".13" /><stop offset="1" stop-color="#b5d67c" stop-opacity=".03" /></linearGradient>
+    </defs>
+    <rect width="520" height="400" fill="url(#j-mesh)" />
+    <g class="j-plane"><rect x="146" y="38" width="264" height="324" rx="18" fill="url(#j-plane)" stroke="#b5d67c" stroke-opacity=".34" /><text x="164" y="66" class="mono-t">sing-box</text></g>
+    <g fill="none" class="j-wire"><path d={viaDirect} /><path d="M262 214V120" stroke-dasharray="4 6" /></g>
+    <path d={viaProxy} class="j-live" />
+    <path d={viaProxy} pathLength="100" class="j-pulse glow" /><path d={viaProxy} pathLength="100" class="j-pulse" />
+    <g class="j-node">
+      <path d="M40 190h64v42H40zM32 240h80" /><circle cx="474" cy="214" r="24" /><path d="M450 214h48M474 190c-14 14-14 34 0 48M474 190c14 14 14 34 0 48" class="thin" />
+      <rect x="172" y="202" width="24" height="24" rx="3" /><path d="m262 192 22 22-22 22-22-22z" class="key" /><circle cx="262" cy="104" r="15" />
+      <rect x="350" y="112" width="24" height="24" rx="3" /><rect x="350" y="292" width="24" height="24" rx="3" class="key" />
+    </g>
+    <g class="j-text"><text x="72" y="264">设备</text><text x="184" y="250">入站</text><text x="262" y="260">路由</text><text x="262" y="78">DNS</text><text x="362" y="100">直连</text><text x="362" y="340">代理出站</text><text x="474" y="264">目标</text></g>
+  </svg>
+  <figcaption>概念示意，不是实时流量。实际顺序取决于配置、版本和环境。</figcaption>
+</figure>

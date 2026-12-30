@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { SYMPTOMS } from '../../data/knowledge.ts';
+const errors = [
+  ['unknown field', '核心不认识这个字段。可能拼错、放错层级，或者属于别的版本。', '/troubleshooting/invalid-config/'],
+  ['… is deprecated in sing-box … and removed in sing-box …', '配置里有已经移除的旧写法。报错会写明从哪个版本移除，按名称到迁移页查改法。', '/migration/'],
+  ['… will be removed in sing-box … / set environment variable ENABLE_DEPRECATED_…', '这种旧写法临近移除，命令行核心默认拒绝启动。按名称查改法，不要长期靠环境变量放行。', '/migration/#blocked'],
+  ['missing domain resolver for domain server address', 'DNS 服务器的地址写成域名，却没有写 domain_resolver。', '/config/dns/'],
+  ['unknown inbound type / unknown outbound type', 'type 写错，或者属于别的版本。services 里的类型写错，报的也是 unknown inbound type。', '/config/structure/'],
+  ['unknown rule action / unknown DNS rule action', '规则动作写错。路由规则和 DNS 规则能用的动作不同。', '/config/route/'],
+  ['missing format', '规则集没写 format，文件名也看不出是源文件还是编译后的文件。', '/config/rule-set/'],
+  ['duplicate inbound tag / duplicate outbound/endpoint tag', '两项用了同一个标签。出站和端点共用一套名字。', '/config/structure/'],
+  ['missing http client tag', 'http_clients 里有一项没写 tag。', '/config/rule-set/'],
+  ['bind … address already in use', '端口被别的程序占用。换端口，或关掉占用它的程序。', '/troubleshooting/start-failed/'],
+  ['permission denied / operation not permitted', '权限不够，常见于创建 TUN 网卡。', '/troubleshooting/start-failed/'],
+  ['context deadline exceeded / i/o timeout', '等待超时。先分清是 DNS 查询超时，还是连接服务器超时。', '/troubleshooting/dns/'],
+];
+---
+<Base path="/troubleshooting/">
+  <PageHead path="/troubleshooting/" checkedAt="2026-12-29" lead="先判断卡在哪一步：配置读不进去、启动不了、解析不了，还是连不出去。找到阶段再动手，一次只改一处。" />
+  <div class="wrap">
+    <section aria-labelledby="sym">
+      <h2 id="sym" style="margin-bottom:16px">按现象选择</h2>
+      <div class="scroll"><table class="matrix">
+        <thead><tr><th scope="col">现象</th><th scope="col">怎么认出来</th><th scope="col">先做什么</th><th scope="col">详细步骤</th></tr></thead>
+        <tbody>{SYMPTOMS.map((s) => <tr id={s.id}><td data-l="现象"><div><span class="tag">{s.stage}</span><br /><strong>{s.title}</strong></div></td><td data-l="怎么认">{s.sign}</td><td data-l="先做">{s.first}</td><td data-l="步骤"><a href={s.path}>查看步骤</a></td></tr>)}</tbody>
+      </table></div>
+    </section>
+    <section class="section" aria-labelledby="err">
+      <h2 id="err" style="margin-bottom:8px">按报错文字查</h2>
+      <p class="muted">日志里的原文通常更长，找到关键字就行。</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">报错关键字</th><th scope="col">通常说明</th><th scope="col">去哪里查</th></tr></thead>
+        <tbody>{errors.map(([e, t, p]) => <tr><td><code style="white-space:normal">{e}</code></td><td>{t}</td><td style="white-space:nowrap"><a href={p}>查看说明</a></td></tr>)}</tbody>
+      </table></div>
+    </section>
+    <section class="split" style="padding-bottom:32px">
+      <div><h2>开始之前</h2><ul style="margin-top:12px"><li>备份能用的旧配置。</li><li>记下核心版本，教程和报错都要对照版本看。</li><li>退出其他代理和 VPN 软件，它们会抢占路由和 DNS。</li><li>把日志级别调到 <code>debug</code>，复现一次，再调回来。</li></ul></div>
+      <div><h2>请别人帮忙时</h2><p style="margin-top:12px">给出系统、客户端和核心版本，贴报错前后十几行日志。先去掉服务器地址、密码、UUID 和订阅链接。<a href="/tools/config-check/">配置检查器</a>可以生成脱敏副本，<a href="/config/log/">日志说明</a>写了哪些内容要遮掉。</p></div>
+    </section>
+  </div>
+</Base>

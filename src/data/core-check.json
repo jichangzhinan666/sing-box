@@ -1,0 +1,770 @@
+{
+  "core": {
+    "version": "1.14.12",
+    "platform": "win32/x64",
+    "executableSha256": "a6537f3611a5b3859569d4669cc25668d6989d90b2345782e8b94754a7fd168c"
+  },
+  "command": "sing-box check --disable-color -c config.json",
+  "checkedAt": "2026-12-29",
+  "results": {
+    "templates": [
+      {
+        "id": "skeleton",
+        "sha256": "d4cc10643e3d8ef0b7e91fb5a67517377fbe67f7f147bb16ea1e7287edc8323f",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "lab-starter",
+        "sha256": "fdc8d17628f1776da27991d0b85ee73099d97965f086d3f4cbb92f3eba8c6cfd",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "local-mixed",
+        "sha256": "ffd23780bd11fcb0f9c56216eabb3191e7d54f82241c075725bb398237dcbea8",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "split-dns",
+        "sha256": "9111c9c5dff72b540c1556dc374beb275fe505819577861efa940f0a6b14b5b2",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "route-inline-rules",
+        "sha256": "5c27f6508a2f2d29c3a53ffda5e6f1053b1ed218aa0852a8d3dec825133fc35b",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "remote-rule-set",
+        "sha256": "13dc38a1353b46883709aaa78e87b289f3fa8b42657a2591acaa4b9d2d5cb360",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "tun-basic",
+        "sha256": "dae90b32dbfa0edcb9a20a293d46ac3e53a333cc1e49eefbe343cbdc94fa5084",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "selector",
+        "sha256": "03467a7192f2ae026226400afc2bfba83c165ddea27c131a821541072be79b0d",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "local-controller",
+        "sha256": "147f500898689f855384865f76c7e6ecba4ff1edf37ae191379d395d436bb23a",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      }
+    ],
+    "after": [
+      {
+        "id": "legacy-dns-server",
+        "sha256": "1f04dbc5eae8d22355d6fee47a241442555a75ad09bf38f295e9ce3c5691bf43",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "outbound-dns-rule",
+        "sha256": "791d5753b005f731ac4e35356bb74c4715973e5aafd735f96b2c7dc4688dfc2f",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "dns-outbound",
+        "sha256": "4361e57e0058ecb073f7e4cb168945b180602f52f9c44b54a5048a031a687a9d",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "inbound-sniff",
+        "sha256": "82a31affcdb93240e43f55029e255ec9eaed8bcb80622fa745a0424dfcfd84cc",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "tun-inet-address",
+        "sha256": "ff070960563a58886ed42bb609d282fd488233b85408a01d5a9833028cefcb9d",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "geosite",
+        "sha256": "2c236dd531210eec8784b6f77a4ecd52155eb3036fc8b16855d2f2706c7d38f1",
+        "ok": true,
+        "exit": 0,
+        "adapted": [
+          "放入临时文件 rules/category-ads.srs"
+        ],
+        "output": []
+      },
+      {
+        "id": "wireguard-outbound",
+        "sha256": "088c58214805b2b2c6814be75e6ac472d4143d8aec1bbf7a758ffa0c4f608bc3",
+        "ok": true,
+        "exit": 0,
+        "adapted": [
+          "占位密钥换成随机密钥"
+        ],
+        "output": []
+      },
+      {
+        "id": "direct-override",
+        "sha256": "e652724be378567404e280deb1f7bdd8f3eaf49c76ec29270e4cc960f50dacac",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "download-detour",
+        "sha256": "21e14a03f11b4060ccf1a16dbc5fb11432a8d8c174956ad4e891bf12feb8b9bd",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "implicit-http-client",
+        "sha256": "21e14a03f11b4060ccf1a16dbc5fb11432a8d8c174956ad4e891bf12feb8b9bd",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "missing-resolver",
+        "sha256": "d33c44631cea571bcddd1e1d2bd28efa7860052c68fb6d04cb2f0befd01361e7",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "inline-acme",
+        "sha256": "3f39174ae13d4a316aae650ef701adb192a6617c97d3a4bbde15a146d14a5edf",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "store-rdrc",
+        "sha256": "48748ae89d92ee3c545c2234250e33e59eb4e90eeb712bede574e0714f7c45f2",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "independent-cache",
+        "sha256": "bb94f118266ce1327e7d7501b06d977aae8bb79367d8ec1fc1c730718a4c2111",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "dns-ip-filter",
+        "sha256": "a6367263389f66f0f87e0a09b129014d36854787384230f5874ed6437b432e3d",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      }
+    ],
+    "before": [
+      {
+        "id": "legacy-dns-server",
+        "sha256": "d06b4caa186a913726c7867dc0de5c77e0856c9e447fb0ff544eea7a0a41eb56",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL decode config at config.json: dns.servers[0]: legacy DNS server formats are deprecated in sing-box 1.12.0 and removed in sing-box 1.14.0, checkout migration: https://sing-box.sagernet.org/migration/#migrate-to-new-dns-server-formats"
+        ],
+        "expected": "removed"
+      },
+      {
+        "id": "outbound-dns-rule",
+        "sha256": "fd47b7615e85e674d84d3fd5b6aad89ed8fad4fc99977e7166ac62f69936a3ee",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "ERROR outbound DNS rule item is deprecated in sing-box 1.12.0 and will be removed in sing-box 1.14.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-outbound-dns-rule-items-to-domain-resolver",
+          "FATAL to continuing using this feature, set environment variable ENABLE_DEPRECATED_OUTBOUND_DNS_RULE_ITEM=true"
+        ],
+        "expected": "blocked"
+      },
+      {
+        "id": "dns-outbound",
+        "sha256": "e40d6c9dffa873976db35f957300144842e0a7e34ce225bf287dbf0c3b2831dc",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL decode config at config.json: outbounds[1]: dns outbound is deprecated in sing-box 1.11.0 and removed in sing-box 1.13.0, use rule actions instead"
+        ],
+        "expected": "removed"
+      },
+      {
+        "id": "inbound-sniff",
+        "sha256": "6bf920c143962064285a1798d76074185bcaf8cef8d5fca865f219ed935d0de6",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL decode config at config.json: inbounds[0]: legacy inbound fields are deprecated in sing-box 1.11.0 and removed in sing-box 1.13.0, checkout migration: https://sing-box.sagernet.org/migration/#migrate-legacy-inbound-fields-to-rule-actions"
+        ],
+        "expected": "removed"
+      },
+      {
+        "id": "tun-inet-address",
+        "sha256": "820b6e8c9a24bbe5105a719ff93f112e37da2b52dfbb669163f832be192fe4d8",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL initialize inbound[0]: legacy tun address fields are deprecated in sing-box 1.10.0 and removed in sing-box 1.12.0"
+        ],
+        "expected": "removed"
+      },
+      {
+        "id": "geosite",
+        "sha256": "6b2e8455d42f43a2ee46ff9f6ec5ed16b4dc23078314e5df4f76b86138b44c77",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL initialize router: parse rule[0]: geosite database is deprecated in sing-box 1.8.0 and removed in sing-box 1.12.0"
+        ],
+        "expected": "removed"
+      },
+      {
+        "id": "wireguard-outbound",
+        "sha256": "c48d4f0902c1c2084cf15ffd9d674931dccd60a9406097c6fa59175bbba5a529",
+        "ok": false,
+        "exit": 1,
+        "adapted": [
+          "占位密钥换成随机密钥"
+        ],
+        "output": [
+          "FATAL decode config at config.json: outbounds[0].server: json: unknown field \"server\""
+        ],
+        "expected": "removed"
+      },
+      {
+        "id": "direct-override",
+        "sha256": "58a6bc3520610823c586adf3a596893659051106308625ffc3ffa08f79836fef",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL decode config at config.json: outbounds[0]: destination override fields in direct outbound are deprecated in sing-box 1.11.0 and removed in sing-box 1.13.0, use route options instead"
+        ],
+        "expected": "removed"
+      },
+      {
+        "id": "download-detour",
+        "sha256": "92491f984312a3071711ba506c23a2a470cdea2f32d91e6532346730b9076c19",
+        "ok": true,
+        "exit": 0,
+        "output": [],
+        "expected": "deprecated"
+      },
+      {
+        "id": "implicit-http-client",
+        "sha256": "886ba4682152001df3920270003fb470277f5b9e48e9741e4641df5d0b78898a",
+        "ok": true,
+        "exit": 0,
+        "output": [],
+        "expected": "deprecated"
+      },
+      {
+        "id": "missing-resolver",
+        "sha256": "72f25ef1d0f28713b1f5e4cbcb49ace5db8ffe4fb5b33eabf7fd120389c1172d",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "ERROR missing `route.default_domain_resolver` or `domain_resolver` in dial fields is deprecated in sing-box 1.12.0 and will be removed in sing-box 1.14.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-outbound-dns-rule-items-to-domain-resolver",
+          "FATAL to continuing using this feature, set environment variable ENABLE_DEPRECATED_MISSING_DOMAIN_RESOLVER=true"
+        ],
+        "expected": "blocked"
+      },
+      {
+        "id": "inline-acme",
+        "sha256": "b7ae83fd181a4c19c46e176ed51415b062fe6b7a408263544b19144af4b1390d",
+        "ok": true,
+        "exit": 0,
+        "output": [
+          "WARN inline ACME options in TLS is deprecated in sing-box 1.14.0 and will be removed in sing-box 1.16.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-inline-acme-to-certificate-provider"
+        ],
+        "expected": "deprecated"
+      },
+      {
+        "id": "store-rdrc",
+        "sha256": "402b172205106c615be16f406a932f02620cdcfcad890e8c0906f9310ddd2669",
+        "ok": true,
+        "exit": 0,
+        "output": [
+          "WARN `store_rdrc` cache file option is deprecated in sing-box 1.14.0 and will be removed in sing-box 1.16.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-store_rdrc"
+        ],
+        "expected": "deprecated"
+      },
+      {
+        "id": "independent-cache",
+        "sha256": "77fc42bc9fdd428e8ae4b6023d27f2b8a43b7b8c7eb60a76d42b16f2d23ff6d8",
+        "ok": true,
+        "exit": 0,
+        "output": [
+          "WARN `independent_cache` DNS option is deprecated in sing-box 1.14.0 and will be removed in sing-box 1.16.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-independent-dns-cache"
+        ],
+        "expected": "deprecated"
+      },
+      {
+        "id": "dns-ip-filter",
+        "sha256": "7de725700d7cc317d7311d326506c1adc34fcc95106eb1fe865848f18a2b736b",
+        "ok": true,
+        "exit": 0,
+        "output": [],
+        "expected": "deprecated"
+      }
+    ],
+    "articles": [
+      {
+        "id": "config-advanced#1",
+        "sha256": "6dc98d8683fd743cae976434249e64839b9bbe048859122dc42598e3d764617c",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-advanced#2",
+        "sha256": "885d4969a855f1b2ea1aa853c63f5d19a4ee7860f7aa0104fbb2dc083457ca60",
+        "ok": true,
+        "exit": 0,
+        "adapted": [
+          "证书路径换成临时证书"
+        ],
+        "output": []
+      },
+      {
+        "id": "config-advanced#3",
+        "sha256": "0ace9a9012fb251698d95b49eab57f947b665fe50f2121f9a871a181bf953363",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-advanced#4",
+        "sha256": "36a5ceebad1131716d57bf503bc67b2b4e8060a399a56f5ddf611e87f4051d2f",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-advanced#5",
+        "sha256": "59dff8bd944d7301449570a32a419e9fb77e6e20208924fd4a3eb4062dfe297f",
+        "ok": false,
+        "exit": 1,
+        "linuxOnly": true,
+        "output": [
+          "FATAL network namespaces are only supported on Linux"
+        ]
+      },
+      {
+        "id": "config-advanced#6",
+        "sha256": "b778a7e1292e5d1ea25ac61f061666a895841f5bbd42ac58e136bc7cd69f1f62",
+        "ok": false,
+        "exit": 1,
+        "linuxOnly": true,
+        "output": [
+          "FATAL initialize service[0]: resolved service is only supported on Linux"
+        ]
+      },
+      {
+        "id": "config-dns#1",
+        "sha256": "c32649826de89ac039b50aaa3fe072f76d9524d811d50b40de0d65bde0059d34",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-dns#2",
+        "sha256": "ed86949776264d6c73cf61c8ad35f3cff03c75f41b085f380605fc7d69f6893f",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-endpoints#1",
+        "sha256": "a0ff9723112c629eb3b0b1b0408db6ce27e773281fb411b9dd8d6d967160ad86",
+        "ok": true,
+        "exit": 0,
+        "adapted": [
+          "占位密钥换成随机密钥"
+        ],
+        "output": []
+      },
+      {
+        "id": "config-experimental#1",
+        "sha256": "30c215f227b711e33f2d66a39794e3c4890ca7426093442daf39b23ad556da08",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-experimental#2",
+        "sha256": "3ec21029965a145c4adcfe643c26c4d532967b3d07177751486bc4747577f960",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-experimental#3",
+        "sha256": "da3c3d35fe55e01d1b8ce61e9958086c7a6e75774062512101a5bb297056cd20",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-inbounds#1",
+        "sha256": "606348be2515db5fbb67da05dbbfa77c4ed9343ec3c0676280edbfe93f31456f",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-inbounds#2",
+        "sha256": "aa2650578b30b7c3cda42db91c36bc53125e8d781e4542876c2cf4cfbdbc5436",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-inbounds#3",
+        "sha256": "e2adbefc3f2d0878585303b02be8ce85612a8e7397b5852540972fcad033d9e5",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-log#1",
+        "sha256": "59fcb7ee7d7cf1ec17efa2abf1a8215e30a340626216cf7dd8fba809f8360014",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-log#2",
+        "sha256": "b03d922fb996ac991aa06f116625acc7c5ee8bdf9ce56680411bbdc8377af16c",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-log#3",
+        "sha256": "c7d068d69892ce9a581d37e6e2bfefa202b7fd8793a9e487ddd8796acc2e17c1",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-outbounds#1",
+        "sha256": "13f2acca4361043a190fecc5997e7bdf09743ea23d90cd04a02e5c3e80656be0",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-outbounds#2",
+        "sha256": "41d5dacf2cd70cb49ebcc11691987982cadc6a7749ca474a5acea9141c85f817",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-route#1",
+        "sha256": "3294f5eb2a17bb3c206453c9bd45bd428f11690206a598aefdc0d82955cf8cc5",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-rule-set#1",
+        "sha256": "d3959ba244b763744fc60ec26cc1aba4e859d9a3b38e8ab3b3ddaa37ef048056",
+        "ok": true,
+        "exit": 0,
+        "adapted": [
+          "放入临时文件 rules/my-sites.json"
+        ],
+        "output": []
+      },
+      {
+        "id": "config-rule-set#2",
+        "sha256": "e9b27749a0cd9ff3a288062a23852a7571a53250774dbe60b6ed0bddfe305b5b",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-structure#1",
+        "sha256": "bf5e258272d2ff13c9b4e4fb6c57eccc83587687932bfdc60e6f93ef8d9745c9",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "config-tun#1",
+        "sha256": "0dcd400b71d8e697d282f2c21f53fb8e6c208d8f1dc479ce8cd287c843d7462d",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "guide-start#1",
+        "sha256": "67525c29b3ce59e6c0c422e9649305e4b40c384ade3397ed088632749fa6c47b",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "platforms-android#1",
+        "sha256": "e56167e3951d469cbd851dc7c1a0430b3f883dcdde06760a058f5542e40e1b01",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "protocols#1",
+        "sha256": "a13e858446209895ee1fe542dd6bed292daab284986778ba1ffba7af29551222",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "protocols#2",
+        "sha256": "d59f5c83fe923dca452a15bf3acab9a902090de2fc7082fd79cccc1c04e872d6",
+        "ok": true,
+        "exit": 0,
+        "adapted": [
+          "占位密钥换成随机密钥"
+        ],
+        "output": []
+      },
+      {
+        "id": "subscription-format-compare#1",
+        "sha256": "e4df7f83316f4bd9f03533a1f3413528e744e8ecbad48d04cb9fb8d035ccca54",
+        "ok": true,
+        "exit": 0,
+        "adapted": [
+          "放入临时文件 my-sites.json"
+        ],
+        "output": []
+      },
+      {
+        "id": "subscription#1",
+        "sha256": "ee90057ee59443bbc6fd6847b5f851eaeb1b63c55c181506361c36b1ebe97f7d",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "troubleshooting-dns#1",
+        "sha256": "f1eccbda75d8b6fd4e705ce10191735be3c77ed44ee538142b434ae6686a3034",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "troubleshooting-invalid-config#1",
+        "sha256": "54fe8401661ebaafb43e1fc07f83819c02f8c3a41fd52f0b0cdb4e269ffa3013",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "troubleshooting-invalid-config#2",
+        "sha256": "68f1e0cbb3fd43a5014efed3cebf3c6f5535409217c5a84eec463accd03172b9",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "troubleshooting-network#1",
+        "sha256": "f0c948694b51fef5ab2c16ac99d33be5f5373c16d549169d3c0e7c028ef10d5c",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "troubleshooting-network#2",
+        "sha256": "8665a8029b22fcd16182f9d9a51a47658b3bb3a08505abbf07d4b690c9b02982",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "troubleshooting-start-failed#1",
+        "sha256": "cae19bf4afe92c81184c8a01cfe5456f1effad959baaae1716b13c6632dada7c",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "windows-cli#1",
+        "sha256": "74c8e727474f0aa2cc5405bd59ba2301330eee3508fdda0408371f5e9cb4feaa",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "windows-tun#1",
+        "sha256": "91e90d4ebf8a0a71f861a0a8540cb16f8799647e70d7cd177f2ef5bf16fbda7c",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      },
+      {
+        "id": "windows-tun#2",
+        "sha256": "702e668b511de2337b6b7cdfa1e10584cdcfcf3bf5441a24e8ee97ad1e3c9053",
+        "ok": true,
+        "exit": 0,
+        "output": []
+      }
+    ],
+    "claims": [
+      {
+        "id": "两个 DNS 服务器，只有直连出站，没有解析器",
+        "sha256": "da55f83177e2a07dcc9d462450c1555618696b912fb47ac30182c183470b414b",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "ERROR missing `route.default_domain_resolver` or `domain_resolver` in dial fields is deprecated in sing-box 1.12.0 and will be removed in sing-box 1.14.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-outbound-dns-rule-items-to-domain-resolver",
+          "FATAL to continuing using this feature, set environment variable ENABLE_DEPRECATED_MISSING_DOMAIN_RESOLVER=true"
+        ],
+        "accept": false
+      },
+      {
+        "id": "两个 DNS 服务器，没有写出站，没有解析器",
+        "sha256": "3b579f94783ea3cf382365ba09feb07ebf521fdcd09e0cb1aac931fac8f85edc",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "ERROR missing `route.default_domain_resolver` or `domain_resolver` in dial fields is deprecated in sing-box 1.12.0 and will be removed in sing-box 1.14.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-outbound-dns-rule-items-to-domain-resolver",
+          "FATAL to continuing using this feature, set environment variable ENABLE_DEPRECATED_MISSING_DOMAIN_RESOLVER=true"
+        ],
+        "accept": false
+      },
+      {
+        "id": "两个 DNS 服务器，代理出站的地址是 IP",
+        "sha256": "5bf930644f3b9bcc1ab2a9a59e2f82b5d7bfaeba05a4b13bcab7097038044a59",
+        "ok": true,
+        "exit": 0,
+        "output": [],
+        "accept": true
+      },
+      {
+        "id": "一个 DNS 服务器，代理出站的地址是域名",
+        "sha256": "3936297b8497b9f5c35e6454022fab963dde741ee7356a588a779ffc0329e6b1",
+        "ok": true,
+        "exit": 0,
+        "output": [],
+        "accept": true
+      },
+      {
+        "id": "漏写解析器，用环境变量放行",
+        "sha256": "72f25ef1d0f28713b1f5e4cbcb49ace5db8ffe4fb5b33eabf7fd120389c1172d",
+        "ok": true,
+        "exit": 0,
+        "output": [
+          "WARN missing `route.default_domain_resolver` or `domain_resolver` in dial fields is deprecated in sing-box 1.12.0 and will be removed in sing-box 1.14.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-outbound-dns-rule-items-to-domain-resolver"
+        ],
+        "accept": true
+      },
+      {
+        "id": "DNS 服务器地址是域名，没有 domain_resolver",
+        "sha256": "ce8c1060e06d09a7518d23857d2ceade2fcd038d979b0398ccafd83083d1d5d8",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL initialize DNS server[0]: missing domain resolver for domain server address"
+        ],
+        "accept": false
+      },
+      {
+        "id": "出站写 domain_strategy",
+        "sha256": "959173e936de9d665a997d01065f87652e14bc216430cced9e87ebb4e0b49b54",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "ERROR legacy domain strategy options is deprecated in sing-box 1.12.0 and will be removed in sing-box 1.14.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-outbound-domain-strategy-option-to-domain-resolver",
+          "FATAL to continuing using this feature, set environment variable ENABLE_DEPRECATED_LEGACY_DOMAIN_STRATEGY_OPTIONS=true"
+        ],
+        "accept": false
+      },
+      {
+        "id": "出站写 domain_strategy，用环境变量放行",
+        "sha256": "959173e936de9d665a997d01065f87652e14bc216430cced9e87ebb4e0b49b54",
+        "ok": true,
+        "exit": 0,
+        "output": [
+          "WARN legacy domain strategy options is deprecated in sing-box 1.12.0 and will be removed in sing-box 1.14.0, checkout documentation for migration: https://sing-box.sagernet.org/migration/#migrate-outbound-domain-strategy-option-to-domain-resolver"
+        ],
+        "accept": true
+      },
+      {
+        "id": "未知字段",
+        "sha256": "0b44bdd9f6adb2209c427bb3d6d075764b47fcbb92b8ad197e167e46833e2ed0",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL decode config at config.json: outbounds[0].not_a_field: json: unknown field \"not_a_field\""
+        ],
+        "accept": false
+      },
+      {
+        "id": "出站标签重复",
+        "sha256": "6ae63d17a018e4d283b76afecc8703a85b98ee7eafd305feba348009e72b9bad",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL decode config at config.json: duplicate outbound/endpoint tag: direct"
+        ],
+        "accept": false
+      },
+      {
+        "id": "route.final 指向不存在的出站",
+        "sha256": "7149d5b5bfdcdf247b8b5573ec6119f4dd0edf1cbc0cb94efb7b8cacddc32d6b",
+        "ok": false,
+        "exit": 1,
+        "output": [
+          "FATAL default outbound not found: missing"
+        ],
+        "accept": false
+      },
+      {
+        "id": "尾逗号",
+        "sha256": "93ae13193a81cb14b22a7d7d70d2e573bb7b568f991f3eff203d939f95e08295",
+        "ok": true,
+        "exit": 0,
+        "output": [],
+        "accept": true
+      },
+      {
+        "id": "注释",
+        "sha256": "3db74fe258aea6a0097bda160ab50ee96049ecd9fa7cddbd474c058980cb03cd",
+        "ok": true,
+        "exit": 0,
+        "output": [],
+        "accept": true
+      }
+    ]
+  }
+}

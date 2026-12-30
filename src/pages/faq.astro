@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FaqList from '../components/FaqList.astro';
+import { FAQ } from '../data/knowledge.ts';
+const groups = [...Map.groupBy(FAQ, (f) => f.group)];
+---
+<Base path="/faq/" faq={FAQ}>
+  <PageHead path="/faq/" checkedAt="2026-12-29" lead="先给结论，再指向详细教程。没找到你的问题，可以用站内搜索，或从故障排查开始。" />
+  <div class="wrap" style="padding-bottom:32px">
+    <div style="max-width:50rem" class="stack">
+      {groups.map(([g, items]) => <section><h2 style="margin:18px 0 14px">{g}</h2><FaqList items={items} open /></section>)}
+      <p class="note">还没解决？去<a href="/troubleshooting/">故障排查</a>按现象找，或<a href="/search/">搜索字段名和报错文字</a>。</p>
+    </div>
+  </div>
+</Base>

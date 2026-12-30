@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Json from '../components/Json.astro';
+import { LIFECYCLE, statusAt, type Lifecycle, type Status } from '../data/lifecycle.ts';
+import { EXAMPLES } from '../data/migration-examples.ts';
+import releases from '../data/releases.json';
+const at = (s: Status) => LIFECYCLE.filter((l) => statusAt(l, releases.stable) === s);
+const groups: { id: string; h: string; p: string; list: Lifecycle[] }[] = [
+  { id: 'removed', h: '1.14 已经不能用', p: '配置里还有这些写法时，1.14 稳定版会拒绝启动。', list: at('removed') },
+  { id: 'blocked', h: '1.14 默认拒绝启动', p: '官方没有写明已移除，但命令行核心从 1.13 起遇到这些写法默认报错退出，只能靠环境变量临时放行。1.14.12 的表现用 sing-box check 确认过，1.13 的结论来自官方源码。图形客户端的处理可能不同。', list: at('blocked') },
+  { id: 'soon', h: '1.14 还能用，但已弃用', p: '现在能运行，以后会移除。其中多数到 1.15 就会默认拒绝启动，条目里有说明，升级前先改掉。', list: at('deprecated') },
+  { id: 'pre', h: '只在 1.15 预发布版弃用', p: '使用稳定版的人先不用改。', list: at('ok') },
+];
+const dates = (l: Lifecycle) => [l.deprecated && `${l.deprecated} 弃用`, l.removed && `${l.removed} 移除`, l.planned && `计划 ${l.planned} 移除`].filter(Boolean);
+const when = (l: Lifecycle) => dates(l).join('，');
+---
+<Base path="/migration/">
+  <PageHead path="/migration/" checkedAt={releases.checkedAt} lead="升级后报错，多半是配置里留着已经移除的字段。先查出你的版本和目标版本，再按下面的对照改。">
+    <span>目标版本 {releases.stable}</span>
+  </PageHead>
+  <div class="wrap">
+    <section class="split" aria-labelledby="how">
+      <div>
+        <h2 id="how">升级前后怎么做</h2>
+        <ol class="line" style="margin-top:16px">
+          <li class="key"><strong>记下现在的版本</strong><br />图形客户端看应用内显示的版本号，命令行运行 <code>sing-box version</code>。</li>
+          <li class="key"><strong>备份配置文件</strong><br />复制一份，文件名带上版本号。旧安装包也留着，回退要用。</li>
+          <li class="key"><strong>只改用到的字段</strong><br />在下表找到对应条目，一次改一处。</li>
+          <li class="key"><strong>检查再启动</strong><br />运行 <code>sing-box check -c config.json</code>，没有报错再启动。</li>
+          <li class="key"><strong>不行就回退</strong><br />装回旧版本，换回备份的配置。新旧两份不要混用。</li>
+        </ol>
+      </div>
+      <div>
+        <h2>本页收录的条目</h2>
+        <div class="scroll" style="margin-top:16px"><table>
+          <thead><tr><th scope="col">旧写法</th><th scope="col">版本</th></tr></thead>
+          <tbody>{groups.flatMap((g) => g.list).map((l) => <tr><td><a href={`#${l.id}`}>{l.title}</a></td><td>{dates(l).map((d) => <span style="display:block;white-space:nowrap">{d}</span>)}</td></tr>)}</tbody>
+        </table></div>
+      </div>
+    </section>
+    {groups.map((g) => (
+      <section class="section" style="padding-bottom:0" aria-labelledby={g.id}>
+        <h2 id={g.id}>{g.h}</h2><p class="muted" style="margin:8px 0 20px">{g.p}</p>
+        <ol class="line">
+          {g.list.map((l) => (
+            <li id={l.id} class={g.id === 'removed' || g.id === 'blocked' ? 'key' : ''}>
+              <h3>{l.title}</h3>
+              <p class="small muted" style="margin-bottom:6px">{when(l)}</p>
+              <p>{l.detail}<br />改用：{l.replacement}。{g.id !== 'removed' && l.blocked && <><br />命令行核心从 {l.blocked.since.replace(/\.0$/, '')} 起默认拒绝启动，临时放行的环境变量是 <code style="overflow-wrap:anywhere">{l.blocked.env}=true</code>。</>}</p>
+              {EXAMPLES[l.id] && (
+                <>
+                  <div class="diff">
+                    <figure><figcaption>旧写法</figcaption><Json code={JSON.stringify(EXAMPLES[l.id]!.before, null, 2)} label={`${l.title}旧写法`} /></figure>
+                    <figure><figcaption>1.14 写法</figcaption><Json code={JSON.stringify(EXAMPLES[l.id]!.after, null, 2)} label={`${l.title}新写法`} /></figure>
+                  </div>
+                  <p class="note warn"><strong>容易漏掉</strong>：{EXAMPLES[l.id]!.risk}</p>
+                </>
+              )}
+              <p class="small"><a href={l.source} rel="noopener">官方出处</a>，<a href={l.related}>相关说明</a></p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <p class="note" style="margin-top:32px">新写法都用官方核心 1.14.12 的 <code>sing-box check</code> 检查过，没有启动核心或测试连接。不确定自己的配置里有哪些旧字段，可以交给<a href="/tools/config-check/">配置检查器</a>找出来，版本变化见<a href="/updates/">版本档案</a>。</p>
+  </div>
+</Base>

@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-29",
+  "source": "https://github.com/SagerNet/sing-box/releases",
+  "changelog": "https://sing-box.sagernet.org/zh-Hans/docs/changelog/",
+  "stable": "1.14.12",
+  "prerelease": "1.15.0-beta.7",
+  "items": [
+    { "version": "1.14.12", "channel": "stable", "publishedAt": "2026-12-28", "points": ["修复与改进。官方变更日志没有列出新增或移除的字段。"], "impact": "没有列出不兼容变更。更新前照常备份配置。", "who": "已经在用 1.14 的人。从 1.13 或更早升级，先看字段迁移。" },
+    { "version": "1.14.11", "channel": "stable", "publishedAt": "2026-12-23", "points": ["修复与改进。"], "impact": null },
+    { "version": "1.14.10", "channel": "stable", "publishedAt": "2026-12-18", "points": ["移除 CCM 与 OCM 服务。", "停止提供 32 位桌面客户端，原因是 Electron 不再支持。命令行核心仍有 32 位包。"], "impact": "配置里写了 ccm 或 ocm 服务的，升级前先删掉。" },
+    { "version": "1.14.9", "channel": "stable", "publishedAt": "2026-12-11", "points": ["App Store 版 iOS / tvOS 客户端拒绝 tun.loopback_address。"], "impact": "iPhone、iPad 上的配置如果写了 loopback_address，需要删掉。" },
+    { "version": "1.14.8", "channel": "stable", "publishedAt": "2026-12-06", "points": [], "impact": null },
+    { "version": "1.14.7", "channel": "stable", "publishedAt": "2026-12-01", "points": [], "impact": null },
+    { "version": "1.14.6", "channel": "stable", "publishedAt": "2026-11-28", "points": [], "impact": null },
+    { "version": "1.14.5", "channel": "stable", "publishedAt": "2026-11-27", "points": ["Linux 桌面客户端的软件包改名为 sfl，不再安装 /usr/bin/sing-box。"], "impact": "Linux 桌面用户需要先卸载旧包，再安装 sfl。" },
+    { "version": "1.14.4", "channel": "stable", "publishedAt": "2026-10-24", "points": [], "impact": null },
+    { "version": "1.14.3", "channel": "stable", "publishedAt": "2026-10-09", "points": [], "impact": null },
+    { "version": "1.15.0-beta.7", "channel": "prerelease", "publishedAt": "2026-12-28", "points": ["新增 NetBird 端点和 DNS 服务器。", "新增 DNS 规则条件 ip_match_ptr，按反向查询里的 IP 匹配。"], "impact": null, "who": "愿意排查问题、想试 NetBird 等新功能的人。" },
+    { "version": "1.15.0-beta.6", "channel": "prerelease", "publishedAt": "2026-12-24", "points": [], "impact": null },
+    { "version": "1.15.0-beta.5", "channel": "prerelease", "publishedAt": "2026-12-23", "points": ["弃用 WireGuard peer 的 allowed_ips。"], "impact": "只影响预发布版，1.14 仍要写这个字段。" },
+    { "version": "1.15.0-beta.4", "channel": "prerelease", "publishedAt": "2026-12-19", "points": ["弃用 quic_session_receive_window。"], "impact": null },
+    { "version": "1.15.0-beta.3", "channel": "prerelease", "publishedAt": "2026-12-19", "points": [], "impact": null },
+    { "version": "1.15.0-beta.2", "channel": "prerelease", "publishedAt": "2026-12-18", "points": ["新的原生 Windows 客户端，仓库为 sing-box-for-windows。", "新增 SSTP 端点。", "弃用 TLS 分片的布尔写法和 record_fragment。"], "impact": "想试用新 Windows 客户端，要接受预发布版的不稳定。" },
+    { "version": "1.15.0-beta.1", "channel": "prerelease", "publishedAt": "2026-12-12", "points": ["新增 IKEv2 端点。"], "impact": null },
+    { "version": "1.15.0-alpha.18", "channel": "prerelease", "publishedAt": "2026-12-11", "points": [], "impact": null }
+  ],
+  "lines": [
+    { "line": "1.14", "title": "1.14 带来的主要变化", "points": ["Windows 与 Linux 有了官方桌面客户端。", "旧 DNS 服务器格式被移除。", "新增 http_clients、certificate_providers 和 network_namespaces 三个顶层模块。", "DNS 规则可以先取得响应再匹配（evaluate 与 match_response）。", "新增 OpenVPN 与 OpenConnect 端点。", "官方开始提供配置文件的 JSON Schema。"], "note": "从 1.13 或更早的版本升级，要先改旧的 DNS 服务器写法，1.14 已经不再支持。" },
+    { "line": "1.15", "title": "1.15 预发布版正在试验的内容", "points": ["新的 TUN 协议栈，同时弃用 stack 字段。", "原生 Windows 客户端。", "新增 MASQUE、IKEv2、SSTP、NetBird 端点。"], "note": "正在试验新的 TUN 协议栈和原生 Windows 客户端。" }
+  ]
+}

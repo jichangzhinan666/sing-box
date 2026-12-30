@@ -1,0 +1,46 @@
+---
+import SpeedFigure from './SpeedFigure.astro';
+import { PROVIDERS, RELATION } from '../data/providers.ts';
+import { SITE_PICK } from '../data/provider-order.ts';
+import { KIND, SPEED_PATH, SPEED_TESTS, speedOf } from '../data/speed-tests.ts';
+import { lowestMonthly, yuan } from '../lib/pricing.ts';
+const find = (slug: string) => PROVIDERS.find((p) => p.slug === slug)!;
+const pick = find(SITE_PICK);
+const top = speedOf(SITE_PICK)!;
+const m = lowestMonthly(pick.plans)!;
+const rest = SPEED_TESTS.filter((t) => t.slug !== SITE_PICK);
+---
+<section class="section" aria-labelledby="speed" data-speed>
+  <div class="wrap">
+    <div class="sec-head"><h2 id="speed">{SPEED_TESTS.length} 家机场的测速图怎么看</h2><p>截图由站长提供：有的来自第三方测速工具，有的是客户端里的节点延迟。测法不同，不能直接排名，所以每张图都单独解说。</p></div>
+    <article class="card pick">
+      <a href={`${SPEED_PATH}#${pick.slug}`} aria-label={`看${pick.name}测速图的解读`}><SpeedFigure test={top} name={pick.name} thumb sizes="(min-width: 1000px) 600px, 92vw" /></a>
+      <div>
+        <p style="margin-bottom:8px"><span class="tag pick-tag">本站第一推荐</span> <span class="tag own">{RELATION[pick.relationship].text}</span></p>
+        <h3>{pick.name}</h3>
+        <p><strong>{top.headline}</strong></p>
+        <p>{top.card}</p>
+        {top.evening && <p class="note warn"><strong>晚高峰慢很多。</strong>{top.evening.date} {top.evening.time}，{top.evening.network}：{top.evening.card}</p>}
+        <ul>
+          <li>九家里只有它同时有五个地区的下载和上传读数</li>
+          <li>月付 {yuan(m.priceCny)} 起，每月 {m.trafficLabel}，{pick.deviceLimit}</li>
+          <li>站长核实过，订阅是原生 sing-box JSON</li>
+        </ul>
+        <p class="small muted">{pick.name}由本站运营方自营，第一推荐是站长的选择，不是测速排名。它没有免费试用，这张图也没写测试时间，建议先买月付试。</p>
+        <div class="btns"><a class="btn" href={pick.affiliateUrl} target="_blank" rel="sponsored nofollow noopener noreferrer">前往服务商（推广）</a><a class="btn ghost" href={`/providers/${pick.slug}/`}>看{pick.name}档案</a></div>
+      </div>
+    </article>
+    <div class="grid speed-grid">
+      {rest.map((t) => { const p = find(t.slug); return (
+        <article class="card link speed-card">
+          <SpeedFigure test={t} name={p.name} thumb sizes="(min-width: 1300px) 310px, (min-width: 720px) 45vw, 92vw" />
+          <p class="tags"><span class={`tag ${KIND[t.kind].tone}`}>{KIND[t.kind].label}</span> <span class="tag">{RELATION[p.relationship].text}</span></p>
+          <h3><a href={`${SPEED_PATH}#${t.slug}`}>{p.name}</a></h3>
+          <p><strong>{t.headline}</strong></p>
+          <p class="small">{t.card}</p>
+        </article>
+      ); })}
+    </div>
+    <p style="margin:20px 0 0"><a href={SPEED_PATH}>看完整解读：每张图的数据表、能说明什么、不能说明什么</a></p>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+---
+/** 只读 JSON，构建时着色 */
+import { highlight } from '../lib/highlight.ts';
+interface Props { code: string; label?: string }
+const { code, label = 'JSON 示例' } = Astro.props;
+---
+<div class="term"><pre tabindex="0" role="region" aria-label={label}><code set:html={highlight(code.trimEnd())} /></pre></div>

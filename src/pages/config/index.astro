@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Bench from '../../components/Bench.astro';
+import { MODULES } from '../../data/knowledge.ts';
+import { FIELDS } from '../../data/fields.ts';
+import { TEMPLATES } from '../../data/templates.ts';
+import releases from '../../data/releases.json';
+const groups = [...Map.groupBy(FIELDS, (f) => f.url.split('#')[0]!)];
+const nameOf = (page: string) => MODULES.find((m) => m.path === page)?.name ?? (page === '/config/tun/' ? 'TUN' : page === '/config/structure/' ? '顶层模块' : page);
+---
+<Base path="/config/">
+  <PageHead path="/config/" checkedAt={releases.checkedAt} lead="sing-box 的核心只读一份 JSON。先认识整体结构，再按模块查字段，最后用检查器核对。所有内容以稳定版 1.14 为准。">
+    <span>已整理 {FIELDS.length} 个常用字段</span><span>{TEMPLATES.length} 份示例</span>
+  </PageHead>
+  <div class="wrap">
+    <section aria-labelledby="lab">
+      <div class="sec-head"><h2 id="lab">从一份完整的小配置开始</h2><p>请求从 <code>inbounds</code> 进来，<code>route</code> 决定去向，<code>outbounds</code> 送出去，中间靠标签连接。示例只在本机开一个端口，收到的请求全部直连。点代码里的一段，看它做什么。</p></div>
+      <Bench />
+      <div class="btns" style="margin-top:20px"><a class="btn" href="/config/structure/">读懂文件结构</a><a class="btn ghost" href="/tools/config-check/">检查我的配置</a></div>
+    </section>
+    <section class="section" aria-labelledby="mods">
+      <h2 id="mods" style="margin-bottom:16px">按模块学习</h2>
+      <div class="grid g3">
+        {MODULES.map((m) => <div class="card link"><h3><a href={m.path}>{m.name}</a></h3><p>{m.what}</p><p class="small muted">{m.links}</p></div>)}
+        <div class="card link"><h3><a href="/config/tun/">TUN</a></h3><p>一种入站。创建虚拟网卡，接管不支持代理设置的程序。</p><p class="small muted">需要更高权限，注意与 VPN 冲突。</p></div>
+        <div class="card link"><h3><a href="/protocols/">协议</a></h3><p>出站和入站支持哪些协议，各自要哪些信息。</p></div>
+        <div class="card link"><h3><a href="/config/templates/">配置模板</a></h3><p>{TEMPLATES.length} 份原创示例，标明版本和检查状态。</p></div>
+      </div>
+    </section>
+    <section aria-labelledby="fields" style="padding-bottom:24px">
+      <h2 id="fields" style="margin-bottom:8px">字段索引</h2>
+      <p class="muted">点字段名直达说明。完整列表见官方文档。</p>
+      <div class="grid g2">
+        {groups.map(([page, rows]) => (
+          <details class="fold"><summary>{nameOf(page)}（{rows.length}）</summary>
+            <ul class="clean">{rows.map((f) => <li style="padding:5px 0"><a href={f.url}><code>{f.path}</code></a></li>)}</ul>
+          </details>
+        ))}
+      </div>
+    </section>
+    <p class="note">旧配置升级后报错，先到<a href="/migration/">版本迁移</a>查字段有没有被移除。</p>
+  </div>
+</Base>

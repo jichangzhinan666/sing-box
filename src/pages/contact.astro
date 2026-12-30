@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../data/site.ts';
+---
+<Base path="/contact/">
+  <PageHead path="/contact/" lead="文章写错、链接失效、价格过期，都可以告诉我们。" />
+  <div class="wrap"><div class="prose" style="padding-bottom:40px">
+    <p>邮箱：<a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    <h2>请写上这些</h2>
+    <ul><li>出错页面的网址</li><li>哪一句不对，正确的是什么，最好附官方链接</li><li>涉及操作时，写明系统、客户端和核心版本</li></ul>
+    <p class="note warn"><strong>不要发送</strong>订阅链接、密码、UUID、密钥或未脱敏的配置。需要附配置时，先用<a href="/tools/config-check/">检查器</a>生成脱敏副本。</p>
+    <h2>这些事请找别处</h2>
+    <ul><li>sing-box 软件的缺陷和功能建议：<a href="https://github.com/SagerNet/sing-box/issues" rel="noopener">官方仓库</a></li><li>订阅、付款、退款和线路问题：对应的服务商</li><li>自己的配置跑不起来：先看<a href="/troubleshooting/">故障排查</a></li></ul>
+    <p>服务商想补充 sing-box 适配资料，请提供公开的说明页面，或脱敏后的格式样本和适用版本。</p>
+  </div></div>
+</Base>

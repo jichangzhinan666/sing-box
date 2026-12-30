@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { PRE, releases } from '../lib/releases.ts';
+const channels = [
+  { key: 'stable', id: 'stable', h: '稳定版', p: '日常使用选它。' },
+  { key: 'prerelease', id: 'prerelease', h: '预发布版', p: '用来试新功能，字段和行为随时可能变。' },
+];
+const tag = (v: string) => `https://github.com/SagerNet/sing-box/releases/tag/v${v}`;
+---
+<Base path="/updates/">
+  <PageHead path="/updates/" checkedAt={releases.checkedAt} lead={`最新稳定版是 ${releases.stable}${PRE ? `，最新预发布版是 ${PRE}` : ""}。这里是核实当天的记录，之后的新版本以官方发布页为准。`}>
+    <span><a href={releases.source} rel="noopener">官方发布页</a></span><span><a href={releases.changelog} rel="noopener">官方变更日志</a></span>
+  </PageHead>
+  <div class="wrap">
+    <p class="note" style="margin-bottom:24px">日常使用选稳定版。预发布版变化频繁，同一份配置可能要跟着改，先看<a href="/guide/stable-or-beta/">稳定版和 Beta 怎么选</a>。</p>
+    <div class="grid g2">
+      {releases.lines.map((l) => <section class="card"><h2 style="font-size:1.25rem;margin-bottom:10px">{l.title}</h2><ul>{l.points.map((p) => <li>{p}</li>)}</ul></section>)}
+    </div>
+    <div class="split section">
+      {channels.map((c) => (
+        <section aria-labelledby={c.id}>
+          <h2 id={c.id}>{c.h}</h2><p class="muted" style="margin:6px 0 20px">{c.p}</p>
+          <ol class="line">
+            {releases.items.filter((i) => i.channel === c.key).map((i, n) => (
+              <li class={n === 0 ? 'key' : ''}>
+                <h3><a href={tag(i.version)} rel="noopener">{i.version}</a></h3>
+                <p class="small muted" style="margin-bottom:4px"><time datetime={i.publishedAt}>{i.publishedAt}</time></p>
+                {i.points.length ? <ul style="margin:0 0 6px;padding-left:1.2em">{i.points.map((p) => <li>{p}</li>)}</ul> : <p class="small muted">没有摘录到影响配置的变化，详情见发布页。</p>}
+                {i.impact && <p class="small" style="margin:0"><strong>影响</strong>：{i.impact}</p>}
+                {i.who && <p class="small"><strong>适合升级的人</strong>：{i.who}</p>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+    <p class="note">日期按发布时间的 UTC 日期记录。要升级，先看<a href="/migration/">字段迁移对照</a>，安装包从<a href="/download/">下载页</a>进入。</p>
+  </div>
+</Base>

@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import FaqList from '../../components/FaqList.astro';
+import SpeedFigure from '../../components/SpeedFigure.astro';
+import { PROVIDERS, RELATION } from '../../data/providers.ts';
+import { SITE_PICK } from '../../data/provider-order.ts';
+import { PAGE_UPDATED } from '../../data/page-dates.ts';
+import { routeOf } from '../../data/routes.ts';
+import { AUTHOR, SITE } from '../../data/site.ts';
+import { KIND, SPEED_PATH, SPEED_TESTS, latencyTotal, mbps, robotStats, type SpeedTest } from '../../data/speed-tests.ts';
+import { lowestMonthly, yuan } from '../../lib/pricing.ts';
+
+const list = SPEED_TESTS.map((t) => ({ t, p: PROVIDERS.find((p) => p.slug === t.slug)! }));
+type Item<K extends SpeedTest['kind']> = { t: Extract<SpeedTest, { kind: K }>; p: (typeof PROVIDERS)[number] };
+const of = <K extends SpeedTest['kind']>(k: K) => list.filter((x) => x.t.kind === k) as Item<K>[];
+const names = (k: SpeedTest['kind']) => of(k).map((x) => x.p.name).join('、');
+const latency = of('latency');
+const REGIONS = ['香港', '台湾', '日本', '新加坡', '美国'];
+const pick = list.find((x) => x.p.slug === SITE_PICK)!;
+const updated = PAGE_UPDATED[SPEED_PATH]!;
+const one = (n: number) => n.toFixed(1);
+const faq = [
+  { q: '这些图是在 sing-box 里测的吗？', a: '图上没有写。灵动云用的是网页测速工具，五张延迟图来自客户端的节点列表，三张来自测速机器人。所以它们只能说明服务商的线路，不能当作 sing-box 的速度成绩。' },
+  { q: '为什么灵动云的延迟比别家高？', a: '因为量的东西不同。灵动云的数字是到测速服务器的往返时间，其他几家是客户端里显示的节点延迟，测量目标通常更近。两种数字不能直接比。' },
+  { q: '图里 539 MB/s，我家也能跑到吗？', a: '跑不到。那是 9 Gbps 专用线路测出来的。1000 Mbps 的家用宽带，最多约 125 MB/s，日常还会更低。' },
+  { q: '节点显示超时，是不是坏了？', a: '不一定。可能是临时维护、当时的网络问题，或测试目标没有回应。过一会儿再测，或换同地区的另一个节点。整个地区反复超时，就要问客服。' },
+];
+const toc = [['summary', '先看结论'], ['types', '三种图的区别'], ['latency', '延迟图放在一起看'], ...list.map((x) => [x.t.slug, x.p.name]), ['choose', '怎样用这些图选'], ['limits', '这些图说明不了什么'], ['faq', '常见疑问']];
+---
+<Base path={SPEED_PATH} article={{ headline: routeOf(SPEED_PATH).h1, published: updated, updated }} faq={faq}>
+  <PageHead path={SPEED_PATH} lead={`站长提供了 ${list.length} 家机场的测速图，这里逐张说明数字的意思、哪些地方要小心。三类图测法不同，本文不排名次。`}>
+    <span>作者 <a href={AUTHOR.path} rel="author">{AUTHOR.name}</a></span><span>更新于 <time datetime={updated}>{updated}</time></span>
+  </PageHead>
+  <div class="wrap">
+    <div class="doc">
+      <nav class="side" aria-label="本页目录">
+        <details class="fold" data-fold><summary>本页目录</summary><ul>{toc.map(([id, text]) => <li><a href={`#${id}`}>{text}</a></li>)}</ul></details>
+      </nav>
+      <article class="prose">
+        <p class="note">{SITE.affiliateNote} 灵动云由本站运营方自营，其余 {list.length - 1} 家是推广合作品牌。<a href="/disclosure/">查看完整披露</a>。</p>
+
+        <h2 id="summary">先看结论</h2>
+        <ul>
+          <li><strong>本站第一推荐是{pick.p.name}，由本站自营。</strong>图里五个地区的下载都在 87 到 93 Mbps，九家里只有它有上传读数。这是站长的选择，不是测速排名。</li>
+          {pick.t.evening && <li><strong>{pick.p.name}晚高峰慢很多。</strong>{pick.t.evening.date} 晚上用{pick.t.evening.network}测，{pick.t.evening.card}</li>}
+          <li><strong>节点响应最完整的是飞V和隐形人</strong>，各只有 1 个节点超时。</li>
+          <li><strong>两家有整片地区超时：</strong>暮光加速的台湾，浪网的新加坡。主要用这两个地区的人要先问客服。</li>
+          <li><strong>微风网络的香港节点上限最高</strong>，但那是专用线路测出来的，家用宽带用不满。</li>
+          <li><strong>飞猫云的图数字有矛盾</strong>，本文不引用它的速度。</li>
+        </ul>
+
+        <h2 id="types">三种图的区别</h2>
+        <p>看测速图，先看它量的是什么。延迟决定点开网页要等多久，带宽决定下载和高清视频快不快。延迟低不代表带宽大。</p>
+        <table>
+          <thead><tr><th scope="col">类型</th><th scope="col">品牌</th><th scope="col">能看出</th><th scope="col">看不出</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">网页测速</th><td>{names('bandwidth')}</td><td>实际的下载、上传速度</td><td>速度上限，如果先碰到了测试宽带的上限</td></tr>
+            <tr><th scope="row">客户端延迟</th><td>{names('latency')}</td><td>哪些节点有响应，响应快慢</td><td>下载速度</td></tr>
+            <tr><th scope="row">测速机器人</th><td>{names('robot')}、{names('unreadable')}</td><td>节点在专用线路上能跑多快</td><td>你家宽带上的速度</td></tr>
+          </tbody>
+        </table>
+        <p>还要留意单位。机器人的图用 MB/s，运营商和网页测速用 Mbps，1 MB/s 等于 8 Mbps。所以 22 MB/s 约等于 180 Mbps，不比 93 Mbps 慢。</p>
+
+        <h2 id="latency">延迟图放在一起看</h2>
+        <p>下面五张图的测法相同，可以放在一起参考。数字是有响应节点的平均延迟，单位 ms，超时的节点不计入平均。</p>
+        <table>
+          <caption class="sr">五家机场各地区平均延迟与响应节点数</caption>
+          <thead><tr><th scope="col">品牌</th><th scope="col">有响应</th>{REGIONS.map((r) => <th scope="col">{r}</th>)}</tr></thead>
+          <tbody>{latency.map(({ t, p }) => { const s = latencyTotal(t.rows); return (
+            <tr><th scope="row"><a href={`#${t.slug}`}>{p.name}</a></th><td>{s.ok}/{s.total}</td>{REGIONS.map((r) => { const x = t.rows.find((y) => y.name === r)!; return <td>{x.avg === null ? '全部超时' : <>{x.avg.toFixed(2)}{x.ok < x.total && <><br /><span class="small muted">超时 {x.total - x.ok} 个</span></>}</>}</td>; })}</tr>
+          ); })}</tbody>
+        </table>
+        <p>暮光加速、飞V、浪网、隐形人的读数非常接近，香港都在 71 到 73 ms，美国都在 100 到 104 ms。相差一两毫秒用不出区别，不要按这个分高下，该看的是哪些地区超时。</p>
+        <p>梯子云的亚洲节点读数更低，但超时也多一些。图上没有写测试时间，五张图也未必是同一时间、同一网络测的。</p>
+
+        {list.map(({ t, p }) => { const m = lowestMonthly(p.plans); return (
+          <section aria-labelledby={t.slug} class="speed-sec">
+            <h2 id={t.slug}>{p.name}：{t.headline}</h2>
+            <p class="tags">{p.slug === SITE_PICK && <><span class="tag pick-tag">本站第一推荐</span> </>}<span class={`tag ${p.relationship === 'site-owned' ? 'own' : ''}`}>{RELATION[p.relationship].text}</span> <span class={`tag ${KIND[t.kind].tone}`}>{KIND[t.kind].label}</span></p>
+            <SpeedFigure test={t} name={p.name} sizes="(min-width: 860px) 780px, 92vw" />
+            {t.kind === 'bandwidth' && (
+              <table><caption class="sr">{p.name}各地区带宽</caption><thead><tr><th scope="col">地区</th><th scope="col">下载 Mbps</th><th scope="col">上传 Mbps</th><th scope="col">测速延迟 ms</th></tr></thead>
+                <tbody>{t.rows.map((r) => <tr><th scope="row">{r.name}</th><td>{r.down.toFixed(2)}</td><td>{r.up.toFixed(2)}</td><td>{r.ping.toFixed(2)}</td></tr>)}</tbody></table>
+            )}
+            {t.kind === 'latency' && (
+              <table><caption class="sr">{p.name}各地区延迟</caption><thead><tr><th scope="col">地区</th><th scope="col">平均 ms</th><th scope="col">最低到最高 ms</th><th scope="col">有响应</th></tr></thead>
+                <tbody>{t.rows.map((r) => <tr><th scope="row">{r.name}</th><td>{r.avg === null ? '全部超时' : r.avg.toFixed(2)}</td><td>{r.min === null ? '无' : `${r.min}–${r.max}`}</td><td>{r.ok}/{r.total}</td></tr>)}</tbody></table>
+            )}
+            {t.kind === 'robot' && (
+              <>
+                <table><caption class="sr">{p.name}各地区速度与延迟中位数</caption><thead><tr><th scope="col">地区</th><th scope="col">有速度的节点</th><th scope="col">速度中位数</th><th scope="col">约合</th><th scope="col">TLS 延迟中位数</th></tr></thead>
+                  <tbody>{t.rows.map(robotStats).map((r) => <tr><th scope="row">{r.name}</th><td>{r.ok}/{r.total}</td><td>{one(r.speed!)} MB/s</td><td>{mbps(r.speed!).toLocaleString('en-US')} Mbps</td><td>{Math.round(r.rtt!)} ms</td></tr>)}</tbody></table>
+                <p class="small muted">中位数由本站按图中每个节点的读数算出，没有速度的节点不计入。这张图由品牌方提供。</p>
+              </>
+            )}
+            {t.kind === 'unreadable' && <><p>这张图有三处对不上：</p><ol>{t.issues.map((i) => <li>{i}</li>)}</ol></>}
+            {t.read.map((x) => <p>{x}</p>)}
+            {t.evening && (
+              <>
+                <h3>晚高峰记录：{t.evening.date}，{t.evening.network}</h3>
+                <p>这是站长另外做的一次测速，时间是当晚 {t.evening.time}，没有截图。</p>
+                <table><caption class="sr">{p.name}晚高峰带宽</caption><thead><tr><th scope="col">地区</th><th scope="col">下载 Mbps</th><th scope="col">上传 Mbps</th><th scope="col">延迟 ms</th><th scope="col">抖动 ms</th></tr></thead>
+                  <tbody>{t.evening.rows.map((r) => <tr><th scope="row">{r.name}</th><td>{r.down}</td><td>{r.up}</td><td>{r.ping}</td><td>{r.jitter}</td></tr>)}</tbody></table>
+                {t.evening.read.map((x) => <p>{x}</p>)}
+              </>
+            )}
+            <p>{m && `月付 ${yuan(m.priceCny)} 起，每月 ${m.trafficLabel}。`}套餐、设备限制和退款说明见<a href={`/providers/${p.slug}/`}>{p.name}适配档案</a>。</p>
+          </section>
+        ); })}
+
+        <h2 id="choose">怎样用这些图选</h2>
+        <ol>
+          <li><strong>先定常用地区。</strong>只看那个地区的数据，其他地区再好也用不上。</li>
+          <li><strong>先排除超时多的。</strong>常用地区整片超时，延迟再低也没有意义。</li>
+          <li><strong>再看带宽够不够。</strong>带宽超过你家的宽带就够了，多出来的部分用不到。</li>
+          <li><strong>最后自己试。</strong>买最短的周期，在晚上 8 点到 11 点各测几次。这比任何一张截图都可靠。</li>
+        </ol>
+        <p>价格和流量可以在<a href="/providers/">机场对照表</a>里排序比较。连接后变慢或打不开网页，按<a href="/troubleshooting/network/">网络不通的检查步骤</a>找原因。</p>
+
+        <h2 id="limits">这些图说明不了什么</h2>
+        <ul>
+          <li><strong>不能代表长期稳定。</strong>每家只有一张图，是某一刻的结果，只有灵动云另有一组晚高峰记录。</li>
+          <li><strong>不能代表你的网络。</strong>城市、运营商和时段都会改变结果，图上大多没有写这些信息。</li>
+          <li><strong>不能代表 sing-box 里的速度。</strong>没有一张图写明用 sing-box 连接。</li>
+          <li><strong>不是独立评测。</strong>图片来自站长或品牌方，本站没有自己重测。</li>
+        </ul>
+        <p>灵动云和五张延迟图上写着“资料整理 2026-12-27”，那是整理图片的日期，不是测试日期。</p>
+
+        <h2 id="faq">常见疑问</h2>
+        <FaqList items={faq} open />
+      </article>
+    </div>
+  </div>
+  <script>
+    const fold = document.querySelector<HTMLDetailsElement>('[data-fold]');
+    if (fold && matchMedia('(min-width: 1100px)').matches) fold.open = true;
+  </script>
+</Base>

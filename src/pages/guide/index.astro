@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { PATHS } from '../../data/journey.ts';
+import { DEVICES } from '../../data/clients.ts';
+import { routeOf } from '../../data/routes.ts';
+const all = await getCollection('articles', (a) => !a.data.draft);
+const desc = (p: string) => all.find((a) => a.data.path === p)?.data.description ?? routeOf(p).description;
+const more = ['/subscription/', '/subscription/format-compare/', '/config/templates/', '/tools/config-check/', '/glossary/', '/faq/'];
+---
+<Base path="/guide/">
+  <PageHead path="/guide/" lead="不用从头读到尾。选最接近你现在处境的一条路径，按顺序看两三篇就够了。" checkedAt="2026-12-29" />
+  <div class="wrap">
+    {PATHS.map((x) => (
+      <section class="section" style="padding-block:24px" aria-labelledby={x.id}>
+        <div class="sec-head"><h2 id={x.id}>{x.h}：{x.q}</h2><p>{x.core}</p></div>
+        <ol class="clean grid g3">{x.l.map((p) => <li class="card link"><h3><a href={p}>{routeOf(p).h1}</a></h3><p class="small muted">{desc(p)}</p></li>)}</ol>
+      </section>
+    ))}
+    <section class="section" style="padding-block:24px" aria-labelledby="dev">
+      <h2 id="dev" style="margin-bottom:16px">按设备看</h2>
+      <div class="grid g3">{DEVICES.map((d) => <div class="card link"><h3><a href={d.path}>{routeOf(d.path).h1}</a></h3><p class="small muted">{desc(d.path)}</p></div>)}</div>
+    </section>
+    <section class="section" style="padding-block:24px" aria-labelledby="ref">
+      <h2 id="ref" style="margin-bottom:16px">订阅、示例与工具</h2>
+      <div class="grid g3">{more.map((p) => <div class="card link"><h3><a href={p}>{routeOf(p).h1}</a></h3><p class="small muted">{desc(p)}</p></div>)}</div>
+    </section>
+  </div>
+</Base>

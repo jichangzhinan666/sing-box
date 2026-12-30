@@ -1,0 +1,96 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import FaqList from '../components/FaqList.astro';
+import FieldTable from '../components/FieldTable.astro';
+import DownloadBox from '../components/DownloadBox.astro';
+import { DEVICES } from '../data/clients.ts';
+import { routeOf } from '../data/routes.ts';
+import core from '../data/core-check.json';
+import { fullConfigs, lookup, type CoreResult } from '../lib/core-check.ts';
+import { TREES, PLATFORM_LABEL, VERIFY_LABEL, AUTHOR, day } from '../data/site.ts';
+
+interface Props { entry: CollectionEntry<'articles'>; all: CollectionEntry<'articles'>[] }
+const { entry, all } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const route = routeOf(d.path);
+const tree = TREES[d.category]!;
+const module = /^\/config\/([a-z-]+)\/$/.exec(d.path)?.[1] ?? null;
+const checks = fullConfigs(entry.body ?? '').map((c) => lookup(core.results.articles as CoreResult[], c));
+const passed = checks.filter((c) => c === 'ok').length;
+const linux = checks.filter((c) => c === 'linux').length;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const extra = [
+  ...(d.faq.length ? [{ slug: 'faq', text: '常见疑问', depth: 2 }] : []),
+  { slug: 'sources', text: '资料来源', depth: 2 },
+];
+const isPlatform = DEVICES.some((x) => x.path === d.path);
+const outline = [...(isPlatform ? [{ slug: 'dl', text: '官方下载入口', depth: 2 }] : []), ...toc, ...extra];
+// 同一专题里的上一篇和下一篇
+const at = tree.paths.indexOf(d.path);
+const [prev, next] = at < 0 ? [] : [tree.paths[at - 1], tree.paths[at + 1]];
+const describe = (p: string) => all.find((a) => a.data.path === p)?.data.description ?? routeOf(p).description ?? '';
+---
+<Base path={d.path} title={route.seoTitle} description={d.description} article={{ headline: d.title, published: day(d.publishedAt), updated: day(d.updatedAt) }} faq={d.faq}>
+  <div class="wrap">
+    <Crumbs path={d.path} />
+    <div class="page-head">
+      <h1>{d.title}</h1>
+      <p class="lead" set:html={d.description.replace(/&/g, '&amp;').replace(/</g, '&lt;').replaceAll('sing-box', '<span class="nb">sing-box</span>')} />
+      <div class="meta">
+        <span>作者 <a href={AUTHOR.path} rel="author">{AUTHOR.name}</a></span>
+        <span>发布于 <time datetime={day(d.publishedAt)}>{day(d.publishedAt)}</time></span>
+        {day(d.updatedAt) !== day(d.publishedAt) && <span>更新于 <time datetime={day(d.updatedAt)}>{day(d.updatedAt)}</time></span>}
+        <span>适用核心 {d.coreVersionRange}</span>
+        {d.guiVersion && <span>图形客户端 {d.guiVersion}</span>}
+        <span>{d.platforms.length >= 5 ? '全平台' : d.platforms.map((p) => PLATFORM_LABEL[p]).join('、')}</span>
+        <span>{VERIFY_LABEL[d.verification]}（<time datetime={day(d.verifiedAt)}>{day(d.verifiedAt)}</time>）</span>
+      </div>
+    </div>
+    <div class="doc">
+      <nav class="side" aria-label={tree.title}>
+        <details class="fold" data-fold>
+          <summary>{tree.title}</summary>
+          <ul>{tree.paths.map((p) => <li><a href={p} aria-current={p === d.path ? 'page' : undefined}>{routeOf(p).label}</a></li>)}</ul>
+        </details>
+      </nav>
+      <div>
+        <details class="fold toc-narrow side">
+          <summary>本页目录</summary>
+          <ul>{outline.map((h) => <li class={h.depth === 3 ? 'lv3' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </details>
+        <article class="prose">
+          {isPlatform && <DownloadBox path={d.path} />}
+          <Content />
+          {module && <FieldTable module={module} />}
+          {d.faq.length > 0 && <><h2 id="faq">常见疑问</h2><FaqList items={d.faq} open /></>}
+          <h2 id="sources">资料来源</h2>
+          <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>，对应版本 {s.version}，核实于 {day(s.checkedAt)}</li>)}</ul>
+          {d.changes.length > 0 && <><h2 id="changes">更新记录</h2><ul>{d.changes.map((c) => <li><time datetime={day(c.date)}>{day(c.date)}</time>：{c.note}</li>)}</ul></>}
+          <p class="small muted">{d.verification === 'source-checked' && '本文对照官方文档写成，没有在真实设备上逐步操作。'}{passed > 0 && `文中 ${passed} 段完整配置用官方核心 ${core.core.version} 的 check 命令检查过，没有测试连接。`}{linux > 0 && `另有 ${linux} 段只支持 Linux，没有用核心检查。`}示例中的地址和密码都是占位。发现错误请到<a href="/contact/">联系页</a>告诉我们。</p>
+        </article>
+        <nav class="pager" aria-label="同一专题的上一篇和下一篇">
+          {prev && <a href={prev} rel="prev">上一篇：{routeOf(prev).label}</a>}
+          {next && <a href={next} rel="next">下一篇：{routeOf(next).label}</a>}
+        </nav>
+        <section aria-labelledby="next">
+          <h2 id="next" style="font-size:1.2rem;margin:32px 0 12px">接着看</h2>
+          <div class="grid g2">
+            {d.related.map((p) => <div class="card link"><h3><a href={p}>{routeOf(p).h1}</a></h3><p class="small muted">{describe(p)}</p></div>)}
+          </div>
+        </section>
+      </div>
+      <nav class="side toc-wide" aria-label="本页目录">
+        <h2>本页目录</h2>
+        <ul>{outline.map((h) => <li class={h.depth === 3 ? 'lv3' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    </div>
+  </div>
+  <script>
+    // 宽屏默认展开专题树，窄屏保持折叠
+    const fold = document.querySelector<HTMLDetailsElement>('[data-fold]');
+    if (fold && matchMedia('(min-width: 1100px)').matches) fold.open = true;
+  </script>
+</Base>

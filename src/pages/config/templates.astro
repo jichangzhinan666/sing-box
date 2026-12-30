@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Json from '../../components/Json.astro';
+import { TEMPLATES, STATUS_TEXT } from '../../data/templates.ts';
+import { PLATFORM_LABEL } from '../../data/site.ts';
+const raw = import.meta.glob<string>('../../data/templates/*.json', { eager: true, query: '?raw', import: 'default' });
+const code = (slug: string) => raw[`../../data/templates/${slug}.json`]!;
+---
+<Base path="/config/templates/">
+  <PageHead path="/config/templates/" checkedAt="2026-12-29" lead="这些示例用来看懂结构，不能拿来直接上网。地址是文档保留地址，密码是占位，里面没有任何真实线路。">
+    <span>目标核心 1.14.12</span><span>都用官方核心检查过，没有启动</span>
+  </PageHead>
+  <div class="wrap">
+    <nav aria-label="示例列表"><div class="scroll"><table>
+      <thead><tr><th scope="col">示例</th><th scope="col">难度</th><th scope="col">支持版本</th><th scope="col">检查状态</th></tr></thead>
+      <tbody>{TEMPLATES.map((t) => <tr><th scope="row"><a href={`#${t.slug}`}>{t.title}</a></th><td>{t.level}</td><td>{t.supportedRange}</td><td>{STATUS_TEXT[t.testStatus].label}</td></tr>)}</tbody>
+    </table></div></nav>
+    <p class="small muted" style="margin-top:12px">“核心已校验”的意思是：{STATUS_TEXT['core-checked'].detail}1.12 和 1.13 按官方文档判断，没有用对应版本的核心检查。</p>
+    {TEMPLATES.map((t) => (
+      <section class="section" style="padding-block:28px" aria-labelledby={t.slug}>
+        <h2 id={t.slug}>{t.title}</h2>
+        <div class="split" style="margin-top:14px">
+          <div>
+            <p>{t.purpose}</p>
+            <h3>要注意的依赖</h3>
+            <ul>{t.dependencies.map((d) => <li>{d}</li>)}</ul>
+            <h3>预期结果</h3><p>{t.expectedResult}</p>
+            <p class="note warn"><strong>安全</strong>：{t.securityNotes}</p>
+            {t.placeholders.length > 0 && <p class="small">要替换的占位：{t.placeholders.map((p, i) => <>{i > 0 && '、'}<code>{p}</code></>)}</p>}
+            <p class="small muted">适用平台 {t.platforms.map((p) => PLATFORM_LABEL[p]).join('、')}。官方出处：{t.sourceUrls.map((u, i) => <>{i > 0 && '、'}<a href={u} rel="noopener">{u.replace('https://sing-box.sagernet.org/zh-Hans/docs/configuration/', '').replace(/\/$/, '') || '配置总览'}</a></>)}</p>
+          </div>
+          <Json code={code(t.slug)} label={`${t.title}的 JSON`} />
+        </div>
+      </section>
+    ))}
+    <p class="note">改过之后，用<a href="/tools/config-check/">配置检查器</a>再核对一遍。装了核心的话，还应该运行 <code>sing-box check -c config.json</code>。</p>
+  </div>
+</Base>
